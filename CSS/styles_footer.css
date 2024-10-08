@@ -1,0 +1,76 @@
+:root {
+
+}
+
+html {
+	font-size: 62.5%;
+	box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+	box-sizing: inherit;
+}
+
+.contenedor_footer {
+	background: linear-gradient(190deg, #FFC1E3, #FF8FB1, #FF6EA1, #F94D9C);
+	display: flex;
+	justify-content: space-around;
+	align-items: flex-start;
+	padding: 2rem 3rem;
+	flex-wrap: wrap;
+}
+
+.logo {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 30%;
+	
+}
+
+.logo h2 {
+	margin-bottom: 1rem;
+	font-size: 1.7rem;
+}
+
+.logo p {
+	margin: 0.2rem 0;
+	font-size: 1.3rem;
+}
+
+.logo img {
+	width: 125px;
+	height: auto;
+}
+
+.derechos {
+	text-align: center;
+	font-size: 2rem;
+	width: 40%;
+}
+
+.derechos p {
+	margin: 0.2rem 0;
+}
+
+
+.redes {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 30%;
+}
+
+.redes h2 {
+	margin-bottom: 1rem;
+	font-size: 1.7rem;
+}
+
+.redes svg {
+	margin: 0.5rem;
+	width: 40px;
+	height: 40px;
+}
+

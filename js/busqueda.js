@@ -36,16 +36,25 @@ function toggleSearch() {
 function search() {
     let filter = document.getElementById('find').value.toUpperCase();
     let item = document.querySelectorAll('.product');
-    let l = document.getElementsByTagName('h3');
-    for (var i = 0; i <= l.length; i++) {
+    let visibles = 0;
+    for (var i = 0; i < item.length; i++) {
         let a = item[i].getElementsByTagName('h3')[0];
         let value = a.innerHTML || a.innerText || a.textContent;
         if (value.toUpperCase().indexOf(filter) > -1) {
             item[i].style.display = "";
+            visibles++;
         } else {
             item[i].style.display = "none";
         }
     }
+    marcarSinResultados(visibles);
+}
+
+// Marca el grid cuando la búsqueda/filtro no deja productos visibles
+function marcarSinResultados(visibles) {
+    document.querySelectorAll('.productos_d').forEach(grid => {
+        grid.classList.toggle('sin-resultados', visibles === 0);
+    });
 }
 /*Filtrado de productos*/
 // Seleccionamos todos los botones de filtro y los productos
@@ -67,6 +76,9 @@ filterButtons.forEach(button => {
                 product.style.display = 'none'; // Ocultar el producto
             }
         });
+        // Actualizar el estado "sin resultados"
+        marcarSinResultados(document.querySelectorAll('.product').length
+            - document.querySelectorAll(".product[style*='none']").length);
     });
 });
 

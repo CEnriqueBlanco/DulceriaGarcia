@@ -2,9 +2,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 50vh;
+  min-height: 50vh;
   margin: 0;
- 
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .items-carrito {
@@ -16,8 +17,11 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    width: 600px;
-    height: 380px;
+    width: min(600px, 100%);
+    height: auto;
+    min-height: 380px;
+    max-width: 100%;
+    box-sizing: border-box;
     background-image: radial-gradient(
       circle 897px at 9% 80.3%,
       rgba(55, 60, 245, 1) 0%,

@@ -48,6 +48,13 @@ function actualizarCarrito(carrito) {
     // Actualizar el subtotal
     document.getElementById('total-carrito').innerText = `${subtotal.toFixed(2)}$`;
 
+    // Actualizar el contador de productos en el ícono del carrito
+    const contador = document.querySelector('.contador-carrito');
+    if (contador) {
+        contador.textContent = carrito.length;
+        contador.classList.toggle('visible', carrito.length > 0);
+    }
+
     // Añadir el evento de eliminar a cada botón "X"
     document.querySelectorAll('.eliminar-producto').forEach(button => {
         button.addEventListener('click', (e) => {

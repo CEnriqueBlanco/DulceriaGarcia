@@ -8,11 +8,14 @@
     background: linear-gradient(190deg, #FFC1E3, #FF8FB1, #FF6EA1, #F94D9C);
 }
 .container{
-	width: 90%;
-	max-width: auto;    
-    left: 3rem;
-	/* margin: auto; */
-    
+	width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
 }
 /*body*/
 body {
@@ -32,80 +35,83 @@ body {
 	cursor: pointer;
 }
 .container .carrito{
-    text-align: right;
-    place-items: center;
-    width: 100%;
-    margin-top: 1.2rem;
-    height: 100px;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
-@media (max-width: 768px ) {
-	.container .carrito {
-		position: absolute;
-		top: 10px;
-		right: 10px;
-		margin-top: 0;
-		width: auto;
-		height: auto;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transform: scale(0.5);
-	}
-	.container .carrito img {
-		width: 25px;
-		height: 25px;
-	}
-   
+.container .carrito svg{
+    width: clamp(30px, 6vw, 52px);
+    height: auto;
+    transition: transform 0.2s ease;
+}
+.container .carrito svg:hover{
+    transform: scale(1.12);
+}
+.container .carrito{
+    position: relative;
+}
+.container .carrito .contador-carrito{
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #f81c9c;
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 4px 7px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    font-family: "Lilita One", sans-serif;
+    display: none;
+}
+.container .carrito .contador-carrito.visible{
+    display: block;
 }
 
+.logito{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
 .logito h2{
     font-family: "Lilita One", sans-serif;
 	color: #fff;
 	font-weight: 400;
-	font-size: 2.5rem;
+	font-size: clamp(1.4rem, 4.5vw, 2.5rem);
 	margin-left: 10px;
     text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
+.logito img{
+    width: 52px;
+    height: 44px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+.logito img:hover{
+    transform: scale(1.08) rotate(-4deg);
+}
 
 @media (max-width: 768px) {
-    .logito h2 {
-        font-size: 1.8rem;  
+    .container .btn-menu label {
+        font-size: 22px; 
     }
-    
-    img {
+    .logito img{
         width: 40px;
         height: 35px; 
     }
-
-    .container {
-        text-align: center; 
-    }
-    
-    .container .btn-menu label {
-        font-size: 20px; 
-    }
 }
 
 
-@media(max-width:468px){
-    .logito h2{
-        /* width: 10px; */
-        height: 10px;
-
-    }
+@media(max-width:420px){
     .logito img{
         display: none;
     }
-    .logito{
-        top:200px;
-    }    
-  
-}
-
-img{
-    width: 60px;
-    height: 50px;
 }
 .container .menu{
 	float: right;
@@ -163,6 +169,8 @@ img{
 }
 .cont-menu nav{
 	transform: translateY(15%);
+    display: flex;
+    flex-direction: column;
 }
 .cont-menu nav a{
     font-family: "Lilita One", sans-serif;
@@ -172,10 +180,25 @@ img{
 	color: #000000;
 	border-left: 5px solid transparent;
 	transition: all 400ms ease;
+    font-size: 1.05rem;
 }
 .cont-menu nav a:hover{
 	border-left: 5px solid #f81c9c;
-	background: #1f1f1f00;
+	background: rgba(248, 28, 156, 0.08);
+    color: #f81c9c;
+    padding-left: 26px;
+}
+.cont-menu .preguntasf{
+    position: absolute;
+    bottom: 16px;
+    left: 14px;
+}
+.cont-menu .preguntasf a{
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+.cont-menu .preguntasf a:hover{
+    transform: scale(1.15);
 }
 .cont-menu label{
 	position: absolute;
@@ -193,11 +216,12 @@ img{
     display: flex;
     justify-content: space-around;
     align-items: flex-start;
-    padding: 2rem 3rem;
+    padding: 2rem 3rem 4rem;
     flex-wrap: wrap;
     position: relative;
-    margin-top: 20px;
-    
+    margin-top: 40px;
+    gap: 1rem;
+    box-shadow: 0 -4px 18px rgba(249, 77, 156, 0.25);
 }
 
 /* Ajuste del logo y dirección */
@@ -237,84 +261,66 @@ img{
     margin: 0.5rem 0;
 }
 
-/* Redes sociales fijas a la derecha */
+/* Redes sociales flotantes a la derecha */
 .redes {
     position: fixed;
     right: 10px;
     bottom: 20px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 10px;
+    background: rgba(255,255,255,0.85);
+    padding: 10px 6px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    z-index: 50;
+}
+
+.redes h2 {
+    font-size: 0.7rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    margin: 0;
+    color: #f81c9c;
+    letter-spacing: 1px;
 }
 
 .redes svg {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.redes a:hover svg {
+    transform: scale(1.2);
 }
 
 
 .redes2 {
-    position: absolute;
-    bottom: 10px; 
-    left: 50%; 
-    transform: translateX(-50%);
     display: flex;
+    flex-wrap: wrap;
     justify-content: center; 
-    gap: 30px; 
-    padding-bottom: 20px; 
+    align-items: center;
+    gap: 24px; 
+    width: 100%;
+    margin-top: 1rem;
 }
 
 
 .redes2 a {
     display: inline-block;
     text-decoration: none;
+    transition: transform 0.2s ease;
+}
+.redes2 a:hover {
+    transform: translateY(-3px) scale(1.1);
 }
 
 .redes2 svg {
     cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.redes2 svg:hover {
-    transform: scale(1.1);
-}
-@media (max-width: 768px) {
-    .redes2 {
-        bottom: 20px; /* Más espacio desde el borde inferior en pantallas pequeñas */
-        gap: 30px; /* Menor espacio entre los iconos */
-        transform: translateY(-465%);
-        left: 40%;
-    }
-
-    .redes2 svg {
-        width: 20px; /* Iconos más pequeños */
-        height: 20px; /* Iconos más pequeños */
-    }
-}
-
-@media (max-width: 480px) {
-    .redes2 {
-        bottom: 10px; 
-        gap: 35px;
-        left: 25%;
-        transform: translateY(-460%);
-      
-
-    }
-
-    .redes2 svg {
-        width: 20px; 
-        height: 20px; 
-    }
-}
-
-
-
-.preguntasf {
-    position: absolute;
-    bottom: 10px; /* Ajusta este valor según sea necesario */
-    left: 10px; /* Ajusta este valor según sea necesario */
+    width: 42px;
+    height: 42px;
 }
 /* Ajustes responsivos */
 @media (max-width: 768px) {
@@ -322,8 +328,9 @@ img{
         flex-direction: column;
         align-items: center; /* Centrar todos los elementos */
         justify-content: center;
-        padding: 2rem 1rem;
+        padding: 2rem 1rem 2.5rem;
         text-align: center; /* Centrar el texto */
+        gap: 1rem;
     }
 
     .logo, .derechos {
@@ -334,24 +341,32 @@ img{
     }
 
     .logo img {
-        width: 120px; /* Tamaño más pequeño en pantallas móviles */
-
+        width: 110px; /* Tamaño más pequeño en pantallas móviles */
+        height: auto;
     }
 
     .derechos {
-        font-size: 1.3rem;
-
+        font-size: 1.2rem;
     }
 
     .redes {
-        right: 5px;
-        bottom: 10px;
-        gap: 5px;
+        right: 6px;
+        bottom: 12px;
+        gap: 6px;
+        padding: 8px 5px;
     }
 
     .redes svg {
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
+    }
+    .redes h2 {
+        font-size: 0.6rem;
+    }
+
+    .redes2 svg {
+        width: 34px;
+        height: 34px;
     }
 }
 

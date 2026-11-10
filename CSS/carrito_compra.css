@@ -2,8 +2,8 @@
 .carrito-compra {
     position: fixed;
     top: 0;    
-    right: -500px; 
-    width: 500px; 
+    right: -100%; 
+    width: min(500px, 100%); 
     height: 100%; 
     background-color: white;
     box-shadow: -1px 0 5px rgba(0, 0, 0, 0.3);
@@ -120,16 +120,8 @@
 
 /* Media Queries para responsive */
 
-/* Pantallas pequeñas, menos de 500px */
+/* Pantallas pequeñas: tipografía compacta */
 @media (max-width: 500px) {
-    .carrito-compra {
-        width: 100%;
-        right: -100%;
-        transition: right 0.3s ease;
-    }
-    .carrito-compra.mostrar {
-        right: 0;
-    }
     .cabecera-carrito h3 {
         font-size: 1.2rem;
     }
@@ -145,12 +137,8 @@
     }
 }
 
-/* Pantallas medianas (tablets), entre 500px y 800px */
+/* Pantallas medianas (tablets) */
 @media (max-width: 800px) {
-    .carrito-compra {
-        width: 80%;
-        right: -100%;
-    }
     .cabecera-carrito h3 {
         font-size: 1.4rem;
     }

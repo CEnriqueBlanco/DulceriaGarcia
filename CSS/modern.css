@@ -268,6 +268,7 @@ h1, h2, h3, h4 {
 /* Ubicación */
 .ubicacion { padding: 3rem 0 2rem !important; }
 .titulo { font-family: "Lilita One", sans-serif !important; color: var(--tinta) !important; }
+.contenido-B .titulo { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
 #mapa { box-shadow: var(--sombra-3) !important; }
 .boton-ubi {
     background: linear-gradient(135deg, var(--rosa), var(--rosa-fuerte)) !important;
@@ -472,9 +473,12 @@ h1, h2, h3, h4 {
 .contenedor_footer {
     background: var(--tinta) !important;
     color: #fff;
-    padding: 3rem 3rem 5.5rem !important;
+    padding: 2rem 3rem 0 !important;
     box-shadow: none !important;
-    gap: 2.5rem !important;
+    gap: 0 !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
 }
 .contenedor_footer::before {
     content: "";
@@ -483,14 +487,28 @@ h1, h2, h3, h4 {
     height: 5px;
     background: var(--grad-invert);
 }
-.logo h2 { color: #fff !important; font-size: 1.25rem !important; }
-.logo p { color: rgba(255,255,255,.75) !important; font-size: 1rem !important; font-weight: 400 !important; }
-.logo img { filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+.logo { width: auto !important; margin: 0 !important; }
+.logo h2 { color: #fff !important; font-size: 1.05rem !important; margin: 0 0 .3rem !important; }
+.logo p { color: rgba(255,255,255,.7) !important; font-size: .9rem !important; font-weight: 400 !important; margin: 0 !important; line-height: 1.5 !important; }
+.logo img { width: 84px !important; margin: 0 0 .5rem !important; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
 
-.derechos { color: rgba(255,255,255,.85) !important; font-size: 1rem !important; font-weight: 400 !important; }
-.derechos p { color: inherit; }
+.derechos {
+    color: rgba(255,255,255,.6) !important;
+    font-size: .85rem !important;
+    font-weight: 400 !important;
+    width: 100% !important;
+    order: 3;
+    background: rgba(0,0,0,.25);
+    margin: 1.5rem -3rem 0 !important;
+    padding: .7rem 3rem !important;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.derechos p { color: inherit; margin: 0 !important; }
 
-.redes2 { margin-top: 0 !important; gap: 18px !important; }
+.redes2 { margin: 0 !important; gap: 12px !important; width: auto !important; align-items: flex-start !important; align-self: flex-start; }
 .redes2 a {
     background: rgba(255,255,255,.10);
     border: 1.5px solid rgba(255,255,255,.22);
@@ -499,7 +517,7 @@ h1, h2, h3, h4 {
     transition: var(--trans);
 }
 .redes2 a:hover { background: var(--rosa); border-color: var(--rosa); transform: translateY(-4px); }
-.redes2 svg { width: 26px !important; height: 26px !important; }
+.redes2 svg { width: 24px !important; height: 24px !important; }
 .redes2 svg[class*="whatsapp"] { stroke: #4ade80 !important; }
 
 /* Redes flotantes */
@@ -514,11 +532,45 @@ h1, h2, h3, h4 {
 .redes h2 { color: var(--rosa) !important; font-family: "Poppins", sans-serif; font-weight: 700; }
 
 @media (max-width: 768px) {
-    .contenedor_footer { padding: 2.5rem 1.2rem 5rem !important; text-align: center; }
-    .logo { align-items: center !important; }
+    .contenedor_footer { flex-wrap: wrap !important; padding: 1.5rem 1.2rem 0 !important; text-align: center; }
+    .logo { align-items: center !important; width: 100% !important; }
     .logo img { margin-inline: auto; }
+    .redes2 { justify-content: center; width: 100% !important; margin-top: 1rem !important; }
+    .derechos { margin: 1rem -1.2rem 0 !important; padding: .7rem 1.2rem !important; flex-direction: column; text-align: center; }
     .redes { display: none; }
-    .redes2 { gap: 12px !important; }
+}
+
+/* ---------- Buscador en el header (FAQ) ---------- */
+.header .container { justify-content: flex-start !important; }
+.header .logito { margin-right: auto !important; }
+.header .carrito { margin-left: .8rem !important; }
+.barraBusqueda { height: 190px !important; }
+.header .busqueda {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 1.5rem 0 auto;
+    box-shadow: none !important;
+}
+.header .search {
+    max-width: none !important;
+    width: 100%;
+    gap: 8px;
+}
+.header #buscador {
+    margin-top: 0 !important;
+    max-width: none !important;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,.7);
+    background: #fff;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.header #buscador:focus { max-width: none !important; border-color: var(--blanco); box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+.header .search i { margin-top: 0 !important; font-size: 20px; }
+@media (max-width: 768px) {
+    .header .busqueda { max-width: 180px; margin-right: .8rem; }
+    .header #buscador { padding: 8px 12px; font-size: 13px; }
 }
 
 /* ==========================================================================

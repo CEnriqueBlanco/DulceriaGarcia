@@ -664,11 +664,53 @@ h1, h2, h3, h4 {
 .contenedorjefe { min-height: 60vh; padding: 2rem 1rem; }
 
 .visa-card {
+    position: relative;
+    overflow: hidden;
+    gap: 1.2rem !important;
     background: linear-gradient(135deg, #FFC1E3 0%, #FF8FB1 50%, #F94D9C 100%) !important;
     border-radius: var(--radio-lg) !important;
     box-shadow: var(--sombra-3) !important;
-    padding: 26px !important;
-    width: min(600px, 100%) !important;
+    padding: 2rem !important;
+    width: min(680px, 100%) !important;
+    min-height: 420px !important;
+}
+.payment-card-heading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    color: #fff;
+}
+.payment-eyebrow {
+    display: block;
+    margin-bottom: .35rem;
+    font: 700 .7rem "Poppins", sans-serif;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+.payment-card-heading h1 {
+    margin: 0;
+    color: #fff;
+    font: 700 clamp(1.45rem, 3vw, 2rem) "Poppins", sans-serif;
+    text-align: left;
+}
+.payment-card-heading p {
+    margin: .35rem 0 0;
+    color: rgba(255,255,255,.82);
+    font: 400 .85rem "Poppins", sans-serif;
+}
+.payment-lock {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-right: 3.5rem;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 12px;
+    background: rgba(255,255,255,.16);
+    font-size: 1rem;
 }
 .visa-card::after {
     content: "";
@@ -681,6 +723,59 @@ h1, h2, h3, h4 {
 .inputstyle { font-family: "Poppins", monospace; letter-spacing: 2px !important; font-size: 15px !important; }
 .inputstyle:focus { border-bottom: 2px solid #fff !important; }
 .input-label { font-size: 10px !important; font-weight: 700; letter-spacing: 2px; }
+.number-container,
+.name-date-cvv-container {
+    position: relative;
+    z-index: 1;
+}
+.number-container {
+    margin-top: 1rem;
+}
+.inputstyle {
+    border-bottom: 1px solid rgba(255,255,255,.55);
+    padding: .35rem 0;
+}
+.name-date-cvv-container { gap: 1.4rem !important; }
+.summary-label {
+    display: block;
+    margin-bottom: .25rem;
+    font: 700 .7rem "Poppins", sans-serif;
+    letter-spacing: 1.5px;
+    color: var(--tinta-suave);
+}
+.body1 .carrito-compra {
+    position: relative;
+    width: min(600px, calc(100% - 2rem));
+    height: auto;
+    margin: 0 auto 2rem;
+    border-radius: var(--radio) !important;
+    overflow: hidden !important;
+}
+.body1 .carrito-compra .partebaja {
+    min-height: auto;
+}
+.body1 .carrito-compra .pie-carrito {
+    position: static;
+    margin: 0;
+    border-radius: var(--radio) !important;
+}
+.total-importe { gap: 1rem; }
+.total-importe .subtitulo { margin: 0 !important; }
+.body1 .carrito-compra .boton-carrito {
+    display: flex !important;
+    justify-content: center;
+}
+.body1 .carrito-compra .boton-checkout {
+    width: min(280px, 100%);
+    padding: .75rem 1.5rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .visa-card { padding: 1.35rem !important; min-height: 390px !important; }
+    .payment-card-heading p { max-width: 15rem; }
+    .name-date-cvv-container { gap: .7rem !important; }
+}
 
 /* ==========================================================================
    FOOTER

@@ -158,7 +158,10 @@
     
                         <!-- Dropdown Opciones -->
                         <div class="dropdown">
-                            <button type="button" class="dropdown-button">Opciones</button>
+                            <button type="button" class="dropdown-button" aria-expanded="false">
+                                <span class="dropdown-label">Seleccionar piñata</span>
+                                <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+                            </button>
                             <div class="dropdown-content">
                                 <button class="dropdown-option" type="button">Piñata $90</button>
                                 <button class="dropdown-option" type="button">Piñata $120</button>
@@ -183,17 +186,27 @@
             const dropdownButton = document.querySelector('.dropdown-button');
             const dropdownContent = document.querySelector('.dropdown-content');
             const opciones = document.querySelectorAll('.dropdown-option');
+            const dropdownLabel = document.querySelector('.dropdown-label');
     
             dropdownButton.addEventListener('click', () => {
-                dropdownContent.classList.toggle('mostrar'); // Muestra/oculta opciones
+                const estaAbierto = dropdownContent.classList.toggle('mostrar');
+                dropdownButton.setAttribute('aria-expanded', estaAbierto);
             });
     
             opciones.forEach(opcion => {
                 opcion.addEventListener('click', (e) => {
-                    alert(`Has seleccionado: ${e.target.textContent}`);
+                    dropdownLabel.textContent = e.currentTarget.textContent;
+                    dropdownContent.classList.remove('mostrar');
+                    dropdownButton.setAttribute('aria-expanded', 'false');
                 });
             });
 
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.dropdown')) {
+                    dropdownContent.classList.remove('mostrar');
+                    dropdownButton.setAttribute('aria-expanded', 'false');
+                }
+            });
 
         </script>
 

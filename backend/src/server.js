@@ -3,16 +3,119 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import db from './database.js';
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 const jwtSecret = process.env.JWT_SECRET || 'dulceria-garcia-development-secret';
-const frontendPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend-react/dist');
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const frontendPath = path.resolve(scriptDir, '../../frontend-react/dist');
+const publicUploadsPath = path.resolve(scriptDir, '../../frontend-react/public/uploads');
+const seedPath = path.resolve(scriptDir, '../data/catalog-seed.json');
+
+// Asegurar carpeta de uploads
+fs.mkdirSync(publicUploadsPath, { recursive: true });
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '15mb' }));
+
+// Función para persistir un nuevo producto en catalog-seed.json
+function appendProductToSeed(newProduct, categorySlug) {
+    try {
+        if (!fs.existsSync(seedPath)) return;
+        const catalog = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+        const catEntry = catalog.find(c => c.slug === categorySlug);
+        if (catEntry) {
+            catEntry.products = catEntry.products || [];
+            catEntry.products.push({
+                code: newProduct.code,
+                name: newProduct.name,
+                description: newProduct.description || '',
+                subcategory: newProduct.subcategory || 'General',
+                image: newProduct.image || '',
+                salePrice: newProduct.sale_price,
+                purchasePrice: newProduct.purchase_price
+            });
+            fs.writeFileSync(seedPath, JSON.stringify(catalog, null, 2), 'utf8');
+        }
+    } catch (e) {
+        console.error('Error guardando en catalog-seed.json:', e);
+    }
+}
+
+// Función para persistir nuevo usuario en el script de base de datos
+function appendUserToSeed(userObj, plainPassword) {
+    try {
+        const usersSeedPath = path.resolve(scriptDir, '../data/users-seed.json');
+        let usersList = [];
+        if (fs.existsSync(usersSeedPath)) {
+            usersList = JSON.parse(fs.readFileSync(usersSeedPath, 'utf8'));
+        }
+        usersList.push({
+            name: userObj.name,
+            username: userObj.username,
+            role: userObj.role,
+            password: plainPassword,
+            created_at: new Date().toISOString()
+        });
+        fs.writeFileSync(usersSeedPath, JSON.stringify(usersList, null, 2), 'utf8');
+    } catch (e) {
+        console.error('Error guardando en users-seed.json:', e);
+    }
+}
+
+// Servir estáticos de uploads
+app.use('/uploads', express.static(publicUploadsPath));
+
+// Subir imagen en Base64 desde el explorador de archivos
+app.post('/api/upload', requireAuth, requireAdmin, (request, response) => {
+    const { filename, base64Data } = request.body ?? {};
+    if (!filename || !base64Data) {
+        response.status(400).json({ error: 'Nombre de archivo y contenido son obligatorios.' });
+        return;
+    }
+    try {
+        const ext = path.extname(filename).toLowerCase() || '.png';
+        const safeName = `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${ext}`;
+        const filePath = path.join(publicUploadsPath, safeName);
+        const buffer = Buffer.from(base64Data.replace(/^data:image\/\w+;base64,/, ''), 'base64');
+        fs.writeFileSync(filePath, buffer);
+        response.json({ imagePath: `uploads/${safeName}` });
+    } catch (err) {
+        console.error('Error al subir imagen:', err);
+        response.status(500).json({ error: 'No se pudo guardar la imagen.' });
+    }
+});
+
+// Generar código automático para producto según categoría
+app.get('/api/products/next-code', requireAuth, requireAdmin, (request, response) => {
+    const categoryId = Number(request.query.category_id);
+    let prefix = 'DG-PRD';
+    if (categoryId) {
+        const cat = db.prepare('SELECT slug FROM categories WHERE id = ?').get(categoryId);
+        if (cat) {
+            const shortSlug = cat.slug.slice(0, 3).toUpperCase();
+            prefix = `DG-${shortSlug}`;
+        }
+    }
+    const lastProduct = db.prepare(`
+        SELECT code FROM products
+        WHERE code LIKE ?
+        ORDER BY id DESC LIMIT 1
+    `).get(`${prefix}-%`);
+
+    let nextNumber = 1;
+    if (lastProduct && lastProduct.code) {
+        const match = lastProduct.code.match(/-(\d+)$/);
+        if (match) {
+            nextNumber = Number(match[1]) + 1;
+        }
+    }
+    const nextCode = `${prefix}-${String(nextNumber).padStart(4, '0')}`;
+    response.json({ code: nextCode });
+});
 
 function slugify(value) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -62,6 +165,66 @@ function requireInventoryAccess(request, response, next) {
 
 app.get('/api/health', (_request, response) => {
     response.json({ status: 'ok', service: 'dulceria-garcia-api', database: 'sqlite' });
+});
+
+app.post('/api/auth/register-staff', (request, response) => {
+    const { name, username, password, role, secretKey } = request.body ?? {};
+    const trimmedSecret = String(secretKey ?? '').trim().toLowerCase();
+
+    // Clave secreta para autorizar la creación de cuentas de personal desde la pantalla de login
+    if (trimmedSecret !== 'admin') {
+        response.status(403).json({ error: 'Clave de autorización incorrecta.' });
+        return;
+    }
+
+    const trimmedName = String(name ?? '').trim();
+    const trimmedUsername = String(username ?? '').trim().toLowerCase();
+    const cleanPassword = String(password ?? '');
+    const selectedRole = role === 'admin' ? 'admin' : 'cashier';
+
+    if (!trimmedName || !trimmedUsername || !cleanPassword) {
+        response.status(400).json({ error: 'Nombre, usuario y contraseña son obligatorios.' });
+        return;
+    }
+
+    if (trimmedName.length < 3) {
+        response.status(400).json({ error: 'El nombre debe tener al menos 3 caracteres.' });
+        return;
+    }
+
+    if (trimmedUsername.length < 3 || !/^[a-z0-9_.-]+$/.test(trimmedUsername)) {
+        response.status(400).json({ error: 'El usuario debe tener al menos 3 caracteres (sin espacios).' });
+        return;
+    }
+
+    if (cleanPassword.length < 6) {
+        response.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres.' });
+        return;
+    }
+
+    const existing = db.prepare('SELECT id FROM users WHERE LOWER(username) = ?').get(trimmedUsername);
+    if (existing) {
+        response.status(409).json({ error: 'Ese nombre de usuario ya existe. Elige otro.' });
+        return;
+    }
+
+    try {
+        const hash = bcrypt.hashSync(cleanPassword, 10);
+        const result = db.prepare(`
+            INSERT INTO users (name, username, password_hash, role)
+            VALUES (?, ?, ?, ?)
+        `).run(trimmedName, trimmedUsername, hash, selectedRole);
+
+        const newUser = db.prepare('SELECT id, name, username, role, active FROM users WHERE id = ?').get(result.lastInsertRowid);
+        response.status(201).json({
+            message: 'Cuenta creada exitosamente.',
+            token: createToken(newUser),
+            user: { id: newUser.id, name: newUser.name, username: newUser.username, role: newUser.role }
+        });
+    } catch (error) {
+        console.error('Error al registrar personal:', error);
+        response.status(500).json({ error: 'Ocurrió un error al registrar el usuario.' });
+    }
 });
 
 app.post('/api/auth/login', (request, response) => {
@@ -180,10 +343,15 @@ app.post('/api/products', requireAuth, requireAdmin, (request, response) => {
             String(body.subcategory || '').trim(),
             purchasePrice, salePrice, stock, minimumStock, body.image || null
         );
-        response.status(201).json(db.prepare(`
-            SELECT p.*, c.name AS category_name FROM products p
+        const createdProduct = db.prepare(`
+            SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p
             JOIN categories c ON c.id = p.category_id WHERE p.id = ?
-        `).get(result.lastInsertRowid));
+        `).get(result.lastInsertRowid);
+
+        // Guardar automáticamente en el seed del catálogo
+        appendProductToSeed(createdProduct, createdProduct.category_slug);
+
+        response.status(201).json(createdProduct);
     } catch (error) {
         response.status(409).json({ error: 'El código o la categoría no son válidos.' });
     }
@@ -258,7 +426,9 @@ app.post('/api/users', requireAuth, requireAdmin, (request, response) => {
         const result = db.prepare(`
             INSERT INTO users (name, username, password_hash, role) VALUES (?, ?, ?, ?)
         `).run(String(name).trim(), String(username).trim(), bcrypt.hashSync(String(password), 10), role);
-        response.status(201).json(db.prepare('SELECT id, name, username, role, active FROM users WHERE id=?').get(result.lastInsertRowid));
+        const createdUser = db.prepare('SELECT id, name, username, role, active FROM users WHERE id=?').get(result.lastInsertRowid);
+        appendUserToSeed(createdUser, String(password));
+        response.status(201).json(createdUser);
     } catch {
         response.status(409).json({ error: 'Ese nombre de usuario ya existe.' });
     }

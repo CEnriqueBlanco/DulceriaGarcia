@@ -1,28 +1,234 @@
+import { useState } from 'react';
+
 export default function EntriesTab({ inventory, entries, entryForm, setEntryForm, saveEntry }) {
+  const [items, setItems] = useState([]);
+  const [currentItem, setCurrentItem] = useState({ product_id: '', quantity: 1, unit_cost: '' });
+
+  const addItem = event => {
+    event.preventDefault();
+    const productId = Number(currentItem.product_id);
+    const quantity = Number(currentItem.quantity);
+    const unitCost = Number(currentItem.unit_cost);
+
+    if (!productId || quantity <= 0 || unitCost < 0 || isNaN(unitCost)) {
+      alert('Selecciona un producto y especifica cantidad y costo unitario válidos.');
+      return;
+    }
+
+    const prod = inventory.find(p => p.id === productId);
+    if (!prod) return;
+
+    // Si ya existe el producto en la lista de partidas, actualizarlo
+    const existingIndex = items.findIndex(item => item.product_id === productId);
+    if (existingIndex >= 0) {
+      const updated = [...items];
+      updated[existingIndex].quantity += quantity;
+      updated[existingIndex].unit_cost = unitCost;
+      setItems(updated);
+    } else {
+      setItems([
+        ...items,
+        {
+          product_id: productId,
+          product_name: prod.name,
+          code: prod.code,
+          quantity,
+          unit_cost: unitCost
+        }
+      ]);
+    }
+
+    setCurrentItem({ product_id: '', quantity: 1, unit_cost: '' });
+  };
+
+  const removeItem = index => {
+    setItems(items.filter((_, i) => i !== index));
+  };
+
+  const handleSubmitEntry = event => {
+    event.preventDefault();
+    if (items.length === 0) {
+      alert('Debes agregar al menos una partida de producto a la entrada.');
+      return;
+    }
+    saveEntry({
+      supplier_name: entryForm.supplier_name,
+      entry_date: entryForm.entry_date,
+      items
+    });
+    setItems([]);
+  };
+
+  const totalEntry = items.reduce((sum, item) => sum + item.quantity * item.unit_cost, 0);
+
   return (
     <section>
-      <h2>Entrada de mercancía</h2>
+      <h2>Entrada de mercancía (Compras / Recepción)</h2>
       <div className="admin-card">
-        <form className="admin-grid" onSubmit={saveEntry}>
-          <label>Proveedor<input value={entryForm.supplier_name} onChange={e => setEntryForm({ ...entryForm, supplier_name: e.target.value })} /></label>
-          <label>Fecha<input type="date" value={entryForm.entry_date} onChange={e => setEntryForm({ ...entryForm, entry_date: e.target.value })} required /></label>
-          <label>Producto<select value={entryForm.product_id} onChange={e => setEntryForm({ ...entryForm, product_id: e.target.value })} required>
-            <option value="">Seleccionar</option>
-            {inventory.map(product => <option value={product.id} key={product.id}>{product.code} - {product.name}</option>)}
-          </select></label>
-          <label>Cantidad<input type="number" min="1" value={entryForm.quantity} onChange={e => setEntryForm({ ...entryForm, quantity: e.target.value })} required /></label>
-          <label>Costo unitario<input type="number" min="0" step="0.01" value={entryForm.unit_cost} onChange={e => setEntryForm({ ...entryForm, unit_cost: e.target.value })} required /></label>
-          <button className="primary" type="submit">Registrar entrada</button>
-        </form>
+        <h3>Nueva recepción de mercancía</h3>
+        
+        {/* Datos generales de la entrada */}
+        <div className="admin-grid" style={{ marginBottom: '1rem' }}>
+          <label>Proveedor
+            <input
+              value={entryForm.supplier_name}
+              onChange={e => setEntryForm({ ...entryForm, supplier_name: e.target.value })}
+              placeholder="Nombre del proveedor o distribuidor"
+            />
+          </label>
+          <label>Fecha de entrada
+            <input
+              type="date"
+              value={entryForm.entry_date}
+              onChange={e => setEntryForm({ ...entryForm, entry_date: e.target.value })}
+              required
+            />
+          </label>
+        </div>
+
+        {/* Formulario para agregar partidas */}
+        <fieldset style={{ border: '1px solid #ddd', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
+          <legend style={{ fontWeight: 'bold' }}>Agregar partida / producto</legend>
+          <div className="admin-grid">
+            <label>Producto
+              <select
+                value={currentItem.product_id}
+                onChange={e => {
+                  const prod = inventory.find(p => String(p.id) === e.target.value);
+                  setCurrentItem({
+                    ...currentItem,
+                    product_id: e.target.value,
+                    unit_cost: prod ? prod.purchase_price : ''
+                  });
+                }}
+              >
+                <option value="">Seleccionar producto</option>
+                {inventory.map(product => (
+                  <option value={product.id} key={product.id}>
+                    {product.code} - {product.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>Cantidad recibida
+              <input
+                type="number"
+                min="1"
+                value={currentItem.quantity}
+                onChange={e => setCurrentItem({ ...currentItem, quantity: e.target.value })}
+              />
+            </label>
+            <label>Costo unitario ($)
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={currentItem.unit_cost}
+                onChange={e => setCurrentItem({ ...currentItem, unit_cost: e.target.value })}
+              />
+            </label>
+            <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+              <button type="button" className="button primary" onClick={addItem}>+ Agregar a la entrada</button>
+            </div>
+          </div>
+        </fieldset>
+
+        {/* Tabla de partidas agregadas */}
+        <div style={{ marginBottom: '1.5rem' }}>
+          <h4>Partidas en esta recepción ({items.length})</h4>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Costo unitario</th>
+                  <th>Importe</th>
+                  <th>Quitar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} style={{ textAlign: 'center', color: '#888', padding: '1rem' }}>
+                      No has agregado ningún producto a esta recepción. Agrega al menos uno arriba.
+                    </td>
+                  </tr>
+                ) : (
+                  items.map((item, index) => (
+                    <tr key={index}>
+                      <td><code>{item.code}</code></td>
+                      <td>{item.product_name}</td>
+                      <td>{item.quantity}</td>
+                      <td>${Number(item.unit_cost).toFixed(2)}</td>
+                      <td>${(item.quantity * item.unit_cost).toFixed(2)}</td>
+                      <td>
+                        <button type="button" onClick={() => removeItem(index)}>✕</button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem' }}>
+            <strong style={{ fontSize: '1.1rem' }}>Total de la compra: ${totalEntry.toFixed(2)}</strong>
+            <button
+              className="primary"
+              type="button"
+              disabled={items.length === 0}
+              onClick={handleSubmitEntry}
+            >
+              Finalizar y registrar entrada
+            </button>
+          </div>
+        </div>
+
+        <hr style={{ margin: '2rem 0', borderColor: 'var(--color-border, #eee)' }} />
+
+        {/* Historial de entradas */}
+        <h3>Historial de entradas registradas</h3>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Fecha</th><th>Proveedor</th><th>Producto</th><th>Cantidad</th><th>Costo</th></tr></thead>
-            <tbody>{entries.flatMap(entry => entry.items.map(item => (
-              <tr key={`${entry.id}-${item.id}`}>
-                <td>{entry.entry_date}</td><td>{entry.supplier_name || '-'}</td><td>{item.product_name}</td>
-                <td>{item.quantity}</td><td>${Number(item.unit_cost).toFixed(2)}</td>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Proveedor</th>
+                <th>Total</th>
+                <th>Registrado por</th>
+                <th>Detalle de productos</th>
               </tr>
-            )))}</tbody>
+            </thead>
+            <tbody>
+              {entries.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '1.5rem' }}>
+                    No hay entradas registradas.
+                  </td>
+                </tr>
+              ) : (
+                entries.map(entry => (
+                  <tr key={entry.id}>
+                    <td>#{entry.id}</td>
+                    <td>{entry.entry_date}</td>
+                    <td>{entry.supplier_name || 'Sin proveedor'}</td>
+                    <td><strong>${Number(entry.total).toFixed(2)}</strong></td>
+                    <td>{entry.registered_by || 'Sistema'}</td>
+                    <td>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.9rem' }}>
+                        {entry.items && entry.items.map(item => (
+                          <li key={item.id}>
+                            {item.product_name} ({item.quantity} pzas @ ${Number(item.unit_cost).toFixed(2)})
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
           </table>
         </div>
       </div>

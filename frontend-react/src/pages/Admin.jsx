@@ -1,14 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import SiteLayout from '../components/SiteLayout.jsx';
 import AlertsTab from './admin/AlertsTab.jsx';
 import EntriesTab from './admin/EntriesTab.jsx';
 import InventoryTab from './admin/InventoryTab.jsx';
+import MovementsTab from './admin/MovementsTab.jsx';
 import ProductsTab from './admin/ProductsTab.jsx';
 import UsersTab from './admin/UsersTab.jsx';
 
 const createEmptyProductForm = () => ({
   id: '', code: '', name: '', category_id: '', unit: 'pieza', purchase_price: '',
   sale_price: '', stock: 0, minimum_stock: 0, image: ''
+});
+
+const createEmptyUserForm = () => ({
+  id: '', name: '', username: '', password: '', role: 'cashier'
 });
 
 export function AdminGuard({ children }) {
@@ -27,6 +33,7 @@ export function AdminGuard({ children }) {
 export default function Admin() {
   const navigate = useNavigate();
   const token = localStorage.getItem('dg_token');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [user] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('dg_user')) || {};
@@ -39,13 +46,14 @@ export default function Admin() {
   const [products, setProducts] = useState([]);
   const [inventory, setInventory] = useState([]);
   const [entries, setEntries] = useState([]);
+  const [movements, setMovements] = useState([]);
   const [users, setUsers] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [message, setMessage] = useState('');
   const [productForm, setProductForm] = useState(createEmptyProductForm);
-  const [entryForm, setEntryForm] = useState({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10), product_id: '', quantity: 1, unit_cost: 0 });
+  const [entryForm, setEntryForm] = useState({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10) });
   const [adjustment, setAdjustment] = useState({ product_id: '', quantity: 0, reason: '' });
-  const [userForm, setUserForm] = useState({ name: '', username: '', password: '', role: 'cashier' });
+  const [userForm, setUserForm] = useState(createEmptyUserForm);
 
   const api = async (path, options = {}) => {
     const response = await fetch(path, {
@@ -59,11 +67,12 @@ export default function Admin() {
 
   const load = async () => {
     try {
-      const [categoryData, productData, inventoryData, entryData, userData, alertData] = await Promise.all([
+      const [categoryData, productData, inventoryData, entryData, movementData, userData, alertData] = await Promise.all([
         api('/api/categories'),
         api('/api/admin/products'),
         api('/api/inventory'),
         api('/api/inventory/entries'),
+        api('/api/inventory/movements'),
         api('/api/users'),
         api('/api/inventory/alerts')
       ]);
@@ -71,6 +80,7 @@ export default function Admin() {
       setProducts(productData);
       setInventory(inventoryData);
       setEntries(entryData);
+      setMovements(movementData);
       setUsers(userData);
       setAlerts(alertData);
     } catch (error) {
@@ -138,23 +148,14 @@ export default function Admin() {
     }
   };
 
-  const saveEntry = async event => {
-    event.preventDefault();
+  const saveEntry = async payload => {
     try {
       await api('/api/inventory/entries', {
         method: 'POST',
-        body: JSON.stringify({
-          supplier_name: entryForm.supplier_name,
-          entry_date: entryForm.entry_date,
-          items: [{
-            product_id: Number(entryForm.product_id),
-            quantity: Number(entryForm.quantity),
-            unit_cost: Number(entryForm.unit_cost)
-          }]
-        })
+        body: JSON.stringify(payload)
       });
-      setEntryForm({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10), product_id: '', quantity: 1, unit_cost: 0 });
-      setMessage('Entrada registrada correctamente.');
+      setEntryForm({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10) });
+      setMessage('Entrada de mercancía registrada exitosamente.');
       await load();
     } catch (error) {
       setMessage(error.message);
@@ -163,15 +164,38 @@ export default function Admin() {
 
   const saveUser = async event => {
     event.preventDefault();
+    setMessage('');
     try {
-      await api('/api/users', { method: 'POST', body: JSON.stringify(userForm) });
-      setUserForm({ name: '', username: '', password: '', role: 'cashier' });
-      setMessage('Usuario creado correctamente.');
+      if (userForm.id) {
+        const body = {
+          name: userForm.name,
+          role: userForm.role
+        };
+        if (userForm.password && userForm.password.trim()) {
+          body.password = userForm.password;
+        }
+        await api(`/api/users/${userForm.id}`, { method: 'PATCH', body: JSON.stringify(body) });
+        setMessage('Usuario actualizado correctamente.');
+      } else {
+        await api('/api/users', { method: 'POST', body: JSON.stringify(userForm) });
+        setMessage('Usuario creado correctamente.');
+      }
+      setUserForm(createEmptyUserForm());
       await load();
     } catch (error) {
       setMessage(error.message);
     }
   };
+
+  const editUser = target => setUserForm({
+    id: target.id,
+    name: target.name,
+    username: target.username,
+    password: '',
+    role: target.role
+  });
+
+  const clearUserForm = () => setUserForm(createEmptyUserForm());
 
   const toggleUser = async target => {
     try {
@@ -189,58 +213,88 @@ export default function Admin() {
   };
 
   return (
-    <div className="admin-shell">
-      <aside>
-        <h1>Dulcería García</h1>
-        {[
-          ['products', 'Productos'],
-          ['inventory', 'Inventario'],
-          ['entries', 'Entradas'],
-          ['users', 'Usuarios'],
-          ['alerts', 'Alertas']
-        ].map(([id, label]) => (
-          <button type="button" className={tab === id ? 'active' : ''} onClick={() => setTab(id)} key={id}>{label}</button>
-        ))}
-      </aside>
-      <main>
-        <div className="admin-top">
-          <div><strong>{user.name}</strong><br /><small>{user.role === 'admin' ? 'Administrador' : 'Cajero'}</small></div>
-          <button type="button" onClick={logout}>Cerrar sesión</button>
-        </div>
-        {message && <p className="admin-message">{message}</p>}
+    <SiteLayout isAdmin={true} onToggleSidebar={() => setSidebarOpen(prev => !prev)}>
+      <div className="admin-layout-wrapper">
+        {/* BARRA LATERAL FIJA CONMUTABLE */}
+        {sidebarOpen && (
+          <aside className="admin-sidebar">
+            <div className="admin-sidebar-nav">
+              {[
+                ['products', 'PRODUCTOS'],
+                ['inventory', 'INVENTARIO'],
+                ['entries', 'ENTRADAS'],
+                ['movements', 'MOVIMIENTOS'],
+                ['users', 'USUARIOS'],
+                ['alerts', 'ALERTAS']
+              ].map(([id, label]) => (
+                <button
+                  type="button"
+                  className={tab === id ? 'active' : ''}
+                  onClick={() => setTab(id)}
+                  key={id}
+                >
+                  <span>{label}</span>
+                  {id === 'alerts' && alerts.length > 0 && (
+                    <span className="nav-count">{alerts.length}</span>
+                  )}
+                </button>
+              ))}
+            </div>
 
-        {tab === 'products' && <ProductsTab
-          categoriesList={categoriesList}
-          products={products}
-          productForm={productForm}
-          setProductForm={setProductForm}
-          saveProduct={saveProduct}
-          clearProductForm={clearProductForm}
-          editProduct={editProduct}
-          toggleProduct={toggleProduct}
-        />}
-        {tab === 'inventory' && <InventoryTab
-          inventory={inventory}
-          adjustment={adjustment}
-          setAdjustment={setAdjustment}
-          saveAdjustment={saveAdjustment}
-        />}
-        {tab === 'entries' && <EntriesTab
-          inventory={inventory}
-          entries={entries}
-          entryForm={entryForm}
-          setEntryForm={setEntryForm}
-          saveEntry={saveEntry}
-        />}
-        {tab === 'users' && <UsersTab
-          users={users}
-          userForm={userForm}
-          setUserForm={setUserForm}
-          saveUser={saveUser}
-          toggleUser={toggleUser}
-        />}
-        {tab === 'alerts' && <AlertsTab alerts={alerts} />}
-      </main>
-    </div>
+            <div className="admin-sidebar-footer">
+              <div className="admin-user-profile">
+                <strong>{user.name}</strong>
+                <small>{user.role === 'admin' ? 'Administrador' : 'Cajero'}</small>
+              </div>
+              <button type="button" className="admin-sidebar-logout" onClick={logout}>
+                CERRAR SESIÓN
+              </button>
+            </div>
+          </aside>
+        )}
+
+        {/* CONTENIDO PRINCIPAL */}
+        <main className="admin-main-content">
+          {message && <p className="admin-message">{message}</p>}
+
+          {tab === 'products' && <ProductsTab
+            categoriesList={categoriesList}
+            products={products}
+            productForm={productForm}
+            setProductForm={setProductForm}
+            saveProduct={saveProduct}
+            clearProductForm={clearProductForm}
+            editProduct={editProduct}
+            toggleProduct={toggleProduct}
+            api={api}
+            refreshCategories={load}
+          />}
+          {tab === 'inventory' && <InventoryTab
+            inventory={inventory}
+            adjustment={adjustment}
+            setAdjustment={setAdjustment}
+            saveAdjustment={saveAdjustment}
+          />}
+          {tab === 'entries' && <EntriesTab
+            inventory={inventory}
+            entries={entries}
+            entryForm={entryForm}
+            setEntryForm={setEntryForm}
+            saveEntry={saveEntry}
+          />}
+          {tab === 'movements' && <MovementsTab movements={movements} />}
+          {tab === 'users' && <UsersTab
+            users={users}
+            userForm={userForm}
+            setUserForm={setUserForm}
+            saveUser={saveUser}
+            clearUserForm={clearUserForm}
+            editUser={editUser}
+            toggleUser={toggleUser}
+          />}
+          {tab === 'alerts' && <AlertsTab alerts={alerts} />}
+        </main>
+      </div>
+    </SiteLayout>
   );
 }

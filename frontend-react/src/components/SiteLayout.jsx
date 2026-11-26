@@ -4,8 +4,20 @@ import { useCart } from '../context/CartContext.jsx';
 import CartDrawer from './CartDrawer.jsx';
 import ContactWidget from './ContactWidget.jsx';
 
-export default function SiteLayout({ children }) {
+export default function SiteLayout({ children, isAdmin = false, onToggleSidebar }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const token = localStorage.getItem('dg_token');
+  let currentUser = null;
+  try {
+    currentUser = JSON.parse(localStorage.getItem('dg_user'));
+  } catch {}
+
+  const handleLogout = () => {
+    localStorage.removeItem('dg_token');
+    localStorage.removeItem('dg_user');
+    window.location.href = '/';
+  };
+
   const {
     count,
     cartOpen,
@@ -15,40 +27,91 @@ export default function SiteLayout({ children }) {
     dismissToast
   } = useCart();
 
+  const handleMenuClick = () => {
+    if (isAdmin && onToggleSidebar) {
+      onToggleSidebar();
+    } else {
+      setMenuOpen(true);
+    }
+  };
+
   return (
     <>
       <header className="site-header">
-        <button className="menu-button" type="button" aria-label="Abrir menú" onClick={() => setMenuOpen(true)}>☰</button>
+        <div className="header-left">
+          <button
+            className="menu-button"
+            type="button"
+            aria-label={isAdmin ? "Mostrar/Ocultar menú lateral" : "Abrir menú"}
+            onClick={handleMenuClick}
+          >
+            ☰
+          </button>
+          <NavLink
+            to={token ? "/admin" : "/login"}
+            className="user-button"
+            aria-label="Acceso administrativo y cajero"
+            title={currentUser ? `Sesión iniciada: ${currentUser.name} (${currentUser.role === 'admin' ? 'Administrador' : 'Cajero'})` : "Acceso de personal (Administración / Cajero)"}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </NavLink>
+        </div>
         <NavLink className="brand" to="/">
           DULCERÍA <img src="/img/logo.png" alt="" /> GARCÍA
         </NavLink>
-        <button
-          className="cart-button"
-          type="button"
-          aria-label={`Abrir carrito con ${count} productos`}
-          aria-expanded={cartOpen}
-          aria-controls="cart-drawer"
-          onClick={openCart}
-        >
-          <span className="cart-icon">🛒</span>
-          {count > 0 && <span className="cart-count">{count}</span>}
-        </button>
+
+        {!isAdmin ? (
+          <button
+            className="cart-button"
+            type="button"
+            aria-label={`Abrir carrito con ${count} productos`}
+            aria-expanded={cartOpen}
+            aria-controls="cart-drawer"
+            onClick={openCart}
+          >
+            <span className="cart-icon">🛒</span>
+            {count > 0 && <span className="cart-count">{count}</span>}
+          </button>
+        ) : (
+          <div style={{ width: '44px' }} />
+        )}
       </header>
 
-      {menuOpen && <button className="menu-backdrop" aria-label="Cerrar menú" onClick={() => setMenuOpen(false)} />}
-      <aside className={`side-menu ${menuOpen ? 'open' : ''}`}>
-        <button className="menu-close" type="button" onClick={() => setMenuOpen(false)}>×</button>
-        <nav>
-          <NavLink to="/" onClick={() => setMenuOpen(false)}>INICIO</NavLink>
-          <NavLink to="/botanas" onClick={() => setMenuOpen(false)}>BOTANAS</NavLink>
-          <NavLink to="/desechables" onClick={() => setMenuOpen(false)}>DESECHABLES</NavLink>
-          <NavLink to="/fiestas" onClick={() => setMenuOpen(false)}>FIESTAS</NavLink>
-          <NavLink to="/dulces" onClick={() => setMenuOpen(false)}>DULCES</NavLink>
-          <NavLink to="/acerca-de" onClick={() => setMenuOpen(false)}>ACERCA DE...</NavLink>
-          <NavLink to="/preguntas" onClick={() => setMenuOpen(false)}>PREGUNTAS FRECUENTES</NavLink>
-          <NavLink to="/login" onClick={() => setMenuOpen(false)}>ADMINISTRACIÓN</NavLink>
-        </nav>
-      </aside>
+      {!isAdmin && menuOpen && <button className="menu-backdrop" aria-label="Cerrar menú" onClick={() => setMenuOpen(false)} />}
+      {!isAdmin && (
+        <aside className={`side-menu ${menuOpen ? 'open' : ''}`}>
+          <button className="menu-close" type="button" onClick={() => setMenuOpen(false)}>×</button>
+          <nav>
+            <NavLink to="/" onClick={() => setMenuOpen(false)}>INICIO</NavLink>
+            <NavLink to="/botanas" onClick={() => setMenuOpen(false)}>BOTANAS</NavLink>
+            <NavLink to="/desechables" onClick={() => setMenuOpen(false)}>DESECHABLES</NavLink>
+            <NavLink to="/fiestas" onClick={() => setMenuOpen(false)}>FIESTAS</NavLink>
+            <NavLink to="/dulces" onClick={() => setMenuOpen(false)}>DULCES</NavLink>
+            <NavLink to="/acerca-de" onClick={() => setMenuOpen(false)}>ACERCA DE...</NavLink>
+            <NavLink to="/preguntas" onClick={() => setMenuOpen(false)}>PREGUNTAS FRECUENTES</NavLink>
+            {token ? (
+              <>
+                <NavLink to="/admin" onClick={() => setMenuOpen(false)}>PANEL ADMINISTRATIVO</NavLink>
+                <button
+                  type="button"
+                  onClick={() => { setMenuOpen(false); handleLogout(); }}
+                  style={{
+                    background: 'none', border: 'none', textAlign: 'left',
+                    color: '#e74c3c', padding: '14px 18px', fontWeight: '600', cursor: 'pointer', fontSize: '1rem'
+                  }}
+                >
+                  CERRAR SESIÓN ({currentUser?.username})
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" onClick={() => setMenuOpen(false)}>ACCESO ADMINISTRATIVO</NavLink>
+            )}
+          </nav>
+        </aside>
+      )}
 
       <main>{children}</main>
 

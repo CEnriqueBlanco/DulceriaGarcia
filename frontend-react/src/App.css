@@ -448,3 +448,288 @@ td button { border:1.5px solid rgba(248,28,156,.25);border-radius:999px;padding:
 @media (prefers-reduced-motion: reduce) {
   .side-menu,.cart-drawer,.cart-drawer-scrim,.cart-toast,.menu-close,.cart-drawer-close,.cart-drawer-remove,.cart-toast-close,.catalog-search,.catalog-search-toggle,.catalog-search input,.quote-dropdown-chevron,.quote-dropdown-options,.footer-links a,.floating-contact,.floating-contact-links a,.floating-contact-toggle { animation:none;transition:none }
 }
+
+/* ===== PAGO EN EFECTIVO Y TICKET DE COMPRA ===== */
+.checkout-payment { margin-top:16px;padding:14px 16px;border:1.5px solid rgba(248,28,156,.18);border-radius:14px;background:#fffafc;display:flex;flex-direction:column;gap:10px }
+.checkout-payment label { display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--tinta) }
+.checkout-payment input { width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid rgba(248,28,156,.24);border-radius:12px;background:#fff;color:var(--tinta);font-size:15px;outline:none }
+.checkout-payment input:focus { border-color:var(--rosa);box-shadow:0 0 0 3px rgba(248,28,156,.12) }
+.checkout-change { display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--rosa-bg);font-size:15px }
+.checkout-change strong { color:var(--rosa);font-size:18px }
+.checkout-ticket { margin:18px auto 0;width:min(360px,100%);padding:18px 16px;border:1.5px dashed rgba(43,21,48,.35);border-radius:12px;background:#fff;text-align:left }
+.checkout-ticket .ticket-header { display:grid;gap:2px;text-align:center;padding-bottom:10px;border-bottom:1.5px dashed rgba(43,21,48,.25) }
+.checkout-ticket .ticket-header strong { font-size:17px;letter-spacing:.5px;color:var(--tinta) }
+.checkout-ticket .ticket-header small { color:var(--tinta-suave);font-size:12px }
+.checkout-ticket .ticket-body { padding:10px 0;display:grid;gap:6px;border-bottom:1.5px dashed rgba(43,21,48,.25) }
+.checkout-ticket .ticket-line { display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--tinta) }
+.checkout-ticket .ticket-line span { flex:1 }
+.checkout-ticket .ticket-totals { padding:10px 0;display:grid;gap:6px;border-bottom:1.5px dashed rgba(43,21,48,.25) }
+.checkout-ticket .ticket-totals > div { display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--tinta) }
+.checkout-ticket .ticket-change strong { color:var(--rosa);font-size:16px }
+.checkout-ticket .ticket-footer { padding-top:10px;text-align:center;display:grid;gap:2px;color:var(--tinta-suave) }
+
+/* ===== REPORTES Y RESPALDOS ===== */
+.reports-kpi-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px }
+.report-kpi-card { padding:18px 20px;border:1.5px solid rgba(248,28,156,.16);border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(248,28,156,.07);display:grid;gap:4px }
+.report-kpi-card small { font-size:12px;font-weight:700;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.4px }
+.report-kpi-card strong { font-size:24px;color:var(--tinta) }
+.report-kpi-card.kpi-profit { border-color:rgba(46,204,113,.4);background:#f4fcf8 }
+.report-kpi-card.kpi-profit strong { color:#27ae60 }
+.report-kpi-card .kpi-margin { color:#27ae60;text-transform:none;letter-spacing:0 }
+.backup-hero { display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1.5px solid rgba(248,28,156,.18);border-radius:16px;background:#fffafc;flex-wrap:wrap }
+
+/* ===== PUNTO DE VENTA (CAJA) ===== */
+.pos-page { padding-bottom:32px;background:var(--rosa-bg) }
+.pos-user-bar { display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 24px 0 }
+.pos-user-bar span { font-size:14px;color:var(--tinta) }
+.pos-user-bar .btn-cancel { padding:7px 16px;font-size:13px }
+.pos-header { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;background:#fff;border-bottom:6px solid var(--rosa);box-shadow:0 4px 16px rgba(43,21,48,.06) }
+.pos-header > strong { font-family:"Lilita One",sans-serif;font-size:19px;color:var(--tinta) }
+.pos-header-user { display:flex;align-items:center;gap:12px }
+.pos-header-user span { font-weight:700;color:var(--tinta);font-size:14px }
+.pos-header-user small { color:var(--tinta-suave);font-weight:600 }
+
+.pos-day-summary { display:flex;gap:14px;flex-wrap:wrap;padding:16px 24px }
+.pos-kpi { flex:1;min-width:150px;display:grid;gap:4px;padding:14px 18px;border:1.5px solid rgba(248,28,156,.16);border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(248,28,156,.07) }
+.pos-kpi small { font-size:11px;font-weight:700;color:var(--tinta-suave);text-transform:uppercase;letter-spacing:.4px }
+.pos-kpi strong { font-size:22px;color:var(--tinta) }
+.pos-kpi.kpi-cash { border-color:rgba(46,204,113,.45);background:#f4fcf8 }
+.pos-kpi.kpi-cash strong { color:#27ae60 }
+.pos-recent-folios { display:flex;gap:5px;flex-wrap:wrap }
+.pos-recent-folios code { font-size:12px;padding:2px 7px;border-radius:999px;background:var(--rosa-bg);color:var(--rosa);font-weight:700 }
+
+.pos-alert { margin:0 24px 12px;padding:10px 16px;border-radius:12px }
+.pos-layout { display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:0 24px 32px;align-items:start }
+
+.pos-products-panel { min-width:0 }
+.pos-search { position:relative;display:flex;align-items:center;margin-bottom:14px }
+.pos-search span { position:absolute;left:16px;pointer-events:none }
+.pos-search input { width:100%;box-sizing:border-box;padding:14px 16px 14px 44px;border:2px solid rgba(248,28,156,.25);border-radius:999px;background:#fff;font-size:16px;outline:none;box-shadow:0 4px 14px rgba(248,28,156,.08) }
+.pos-search input:focus { border-color:var(--rosa);box-shadow:0 0 0 4px rgba(248,28,156,.12) }
+
+.pos-product-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px }
+.pos-product-card { display:grid;grid-template-rows:auto auto auto auto auto;justify-items:center;gap:3px;padding:14px 10px;border:1.5px solid rgba(248,28,156,.18);border-radius:16px;background:#fff;cursor:pointer;text-align:center;transition:all .15s ease;box-shadow:0 4px 12px rgba(248,28,156,.06) }
+.pos-product-card:hover:not(:disabled) { border-color:var(--rosa);transform:translateY(-3px);box-shadow:0 8px 20px rgba(248,28,156,.15) }
+.pos-product-card:disabled { opacity:.55;cursor:not-allowed }
+.pos-product-card img { width:64px;height:64px;object-fit:contain;border-radius:10px }
+.pos-product-emoji { font-size:40px }
+.pos-product-card strong { font-size:13px;color:var(--tinta);line-height:1.25 }
+.pos-product-card small { font-size:11px;color:var(--tinta-suave) }
+.pos-product-card .pos-product-price { font-size:16px;font-weight:800;color:var(--rosa) }
+.pos-product-card .pos-stock-low { color:#e74c3c;font-weight:700 }
+.pos-empty { padding:24px;text-align:center;color:#888;grid-column:1/-1 }
+
+.pos-cart-panel { position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;padding:18px;border:1.5px solid rgba(248,28,156,.16);border-radius:20px;background:#fff;box-shadow:0 8px 26px rgba(248,28,156,.08) }
+.pos-cart-panel h2 { margin:0;font-size:18px;color:var(--tinta) }
+.pos-cart-items { display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto }
+.pos-cart-item { display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(248,28,156,.15);border-radius:12px;background:#fffafc }
+.pos-cart-item-info { display:grid;min-width:0 }
+.pos-cart-item-info strong { font-size:13px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.pos-cart-item-info small { font-size:11px;color:var(--tinta-suave) }
+.pos-cart-item-controls { display:flex;align-items:center;gap:6px }
+.pos-cart-item-controls button { width:26px;height:26px;border:1.5px solid rgba(248,28,156,.3);border-radius:8px;background:#fff;color:var(--rosa);font-weight:800;cursor:pointer }
+.pos-cart-item-controls button:hover { background:var(--rosa);color:#fff }
+.pos-cart-item-total { font-size:13px;color:var(--tinta) }
+.pos-remove { width:24px;height:24px;border:0;border-radius:50%;background:#fde8e8;color:#c0392b;font-weight:700;cursor:pointer }
+.pos-remove:hover { background:#e74c3c;color:#fff }
+
+.pos-total { display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--rosa-bg) }
+.pos-total span { font-weight:700;color:var(--tinta) }
+.pos-total strong { font-size:24px;color:var(--rosa) }
+
+.pos-payment-methods { display:grid;grid-template-columns:repeat(3,1fr);gap:8px }
+.pos-payment-methods button { padding:10px 6px;border:1.5px solid rgba(248,28,156,.25);border-radius:12px;background:#fff;color:var(--tinta);font-weight:700;font-size:13px;cursor:pointer;transition:all .15s ease }
+.pos-payment-methods button.active { background:var(--rosa);border-color:var(--rosa);color:#fff;box-shadow:0 4px 12px rgba(248,28,156,.3) }
+
+.pos-cash-input { display:grid;gap:8px }
+.pos-cash-input label { display:grid;gap:5px;font-weight:700;font-size:13px;color:var(--tinta) }
+.pos-cash-input input { padding:10px 14px;border:2px solid rgba(248,28,156,.24);border-radius:12px;font-size:16px;outline:none;background:var(--rosa-bg) }
+.pos-cash-input input:focus { border-color:var(--rosa);background:#fff }
+.pos-change { display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:#f4fcf8;border:1.5px solid rgba(46,204,113,.35) }
+.pos-change strong { color:#27ae60;font-size:18px }
+
+.pos-charge { width:100%;padding:14px;font-size:16px }
+.pos-charge:disabled { opacity:.55;cursor:not-allowed }
+
+.pos-return-toggle { padding:11px;border:1.5px dashed rgba(248,28,156,.4);border-radius:12px;background:#fff;color:var(--rosa);font-weight:700;cursor:pointer }
+.pos-return-toggle:hover { background:var(--rosa-bg);border-style:solid }
+.pos-return-form { display:grid;gap:8px;padding:14px;border:1.5px solid rgba(230,126,34,.35);border-radius:14px;background:#fffaf5 }
+.pos-return-form h3 { margin:0;font-size:15px;color:#b35a1f }
+.pos-return-form select,.pos-return-form input { padding:9px 12px;border:2px solid rgba(230,126,34,.25);border-radius:10px;outline:none;font-size:14px }
+.pos-return-form select:focus,.pos-return-form input:focus { border-color:#e67e22 }
+.pos-return-actions { display:flex;gap:8px }
+.pos-return-actions .button { flex:1;padding:10px;font-size:14px }
+
+.pos-reprint label { display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--tinta) }
+.pos-reprint-row { display:flex;gap:8px }
+.pos-reprint-row input { flex:1;min-width:0;padding:9px 12px;border:2px solid rgba(248,28,156,.24);border-radius:10px;outline:none }
+.pos-reprint-row input:focus { border-color:var(--rosa) }
+.pos-reprint-row .button { padding:9px 16px;font-size:14px }
+
+.pos-ticket-wrap { padding:24px;display:flex;justify-content:center }
+
+@media (max-width:960px) {
+  .pos-layout { grid-template-columns:1fr }
+  .pos-cart-panel { position:static }
+  .pos-day-summary { padding:12px 14px;gap:10px }
+  .pos-kpi { min-width:130px }
+  .pos-header { padding:12px 14px }
+  .pos-layout { padding:0 14px 24px }
+  .pos-alert { margin:0 14px 10px }
+}
+
+/* Iconos SVG del POS */
+.pos-icon { flex:none;vertical-align:-3px }
+.pos-payment-methods button { display:inline-flex;align-items:center;justify-content:center;gap:6px }
+.pos-payment-methods button.active { color:#fff }
+.pos-return-toggle { display:inline-flex;align-items:center;justify-content:center;gap:8px }
+.button .pos-icon { vertical-align:-3px }
+
+/* Chips de categorías del POS */
+.pos-category-chips { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px }
+.pos-category-chips button { padding:8px 16px;border:1.5px solid rgba(248,28,156,.25);border-radius:999px;background:#fff;color:var(--tinta);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease }
+.pos-category-chips button:hover { border-color:var(--rosa);background:var(--rosa-bg) }
+.pos-category-chips button.active { background:var(--rosa);border-color:var(--rosa);color:#fff;box-shadow:0 4px 12px rgba(248,28,156,.28) }
+
+/* ===== IMPRESIÓN DE TICKET: SOLO EL TICKET, FORMATO 80mm ===== */
+@page { size: 80mm auto; margin: 4mm }
+
+@media print {
+  body { background:#fff !important }
+  body * { visibility:hidden !important; box-shadow:none !important }
+
+  .checkout-ticket, .checkout-ticket * { visibility:visible !important }
+
+  .checkout-ticket {
+    position:absolute !important;
+    left:0 !important;
+    top:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    width:72mm !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:#fff !important;
+    color:#000 !important;
+    font-family:"Courier New",monospace !important;
+    font-size:11.5px !important;
+    text-align:left !important;
+  }
+
+  .checkout-ticket .ticket-header { border-bottom:1px dashed #000 !important;padding-bottom:6px !important }
+  .checkout-ticket .ticket-header strong { color:#000 !important;font-family:"Courier New",monospace !important;font-size:13px !important;letter-spacing:1px }
+  .checkout-ticket .ticket-header small { color:#000 !important;font-size:10.5px !important }
+
+  .checkout-ticket .ticket-body { border-bottom:1px dashed #000 !important }
+  .checkout-ticket .ticket-line { color:#000 !important;font-size:11.5px !important }
+  .checkout-ticket .ticket-line strong { color:#000 !important }
+
+  .checkout-ticket .ticket-totals { border-bottom:1px dashed #000 !important }
+  .checkout-ticket .ticket-totals > div { color:#000 !important }
+  .checkout-ticket .ticket-totals strong { color:#000 !important;font-size:12.5px !important }
+  .checkout-ticket .ticket-change strong { color:#000 !important }
+
+  .checkout-ticket .ticket-footer small { color:#000 !important;text-align:center !important }
+
+  /* El encabezado del sitio y pie se ocultan al imprimir */
+  .site-header, .site-footer, .floating-contact, .pos-user-bar { display:none !important }
+}
+
+/* Logo dentro del ticket */
+.checkout-ticket .ticket-logo { display:block;width:84px;height:auto;margin:0 auto 6px;object-fit:contain }
+
+@media print {
+  .checkout-ticket .ticket-logo { width:64px !important;margin-bottom:4px !important }
+  .checkout-ticket .ticket-header small { font-size:10px !important }
+}
+
+/* ===== POS FIJO: SOLO SE DESPLAZAN LOS PRODUCTOS ===== */
+.pos-page { display:flex;flex-direction:column;height:calc(100vh - 74px);overflow:hidden;padding-bottom:0;box-sizing:border-box }
+.pos-user-bar, .pos-day-summary, .pos-alert { flex:none }
+.pos-layout { flex:1;min-height:0;overflow:hidden;align-items:stretch }
+.pos-products-panel { display:flex;flex-direction:column;min-height:0;height:100% }
+.pos-search, .pos-category-chips { flex:none }
+.pos-product-grid { flex:1;min-height:0;overflow-y:auto;padding-right:6px }
+.pos-cart-panel { height:100%;overflow-y:auto }
+.pos-cart-items { flex:none }
+
+@media (max-width:960px) {
+  .pos-page { height:auto;overflow:visible }
+  .pos-product-grid { overflow:visible }
+}
+
+/* Devolución responsive dentro del panel de caja */
+.pos-cart-panel { min-width:0;box-sizing:border-box }
+.pos-return-form { min-width:0 }
+.pos-return-form select, .pos-return-form input { width:100%;box-sizing:border-box }
+.pos-return-actions .button { white-space:nowrap }
+.pos-reprint-row input { min-width:0 }
+.pos-cash-input input { width:100%;box-sizing:border-box }
+
+@media (max-width:960px) {
+  .pos-layout { grid-template-columns:1fr }
+  .pos-cart-panel { height:auto;overflow:visible;position:static }
+  .pos-product-grid { overflow:visible }
+  .pos-cart-items { max-height:220px }
+}
+
+/* Devolución real: búsqueda de ventas y detalle */
+.pos-return-search input { width:100%;box-sizing:border-box;padding:9px 12px;border:2px solid rgba(230,126,34,.25);border-radius:10px;outline:none;font-size:14px }
+.pos-return-search input:focus { border-color:#e67e22 }
+.pos-return-hint { display:block;padding:4px 2px;color:var(--tinta-suave);font-size:12px }
+.pos-return-orders { display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto }
+.pos-return-order { display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid rgba(230,126,34,.25);border-radius:12px;background:#fff;cursor:pointer;text-align:left;transition:all .12s ease }
+.pos-return-order:hover { border-color:#e67e22;background:#fffaf5 }
+.pos-return-folio { flex:none;font-weight:800;color:#b35a1f;font-size:13px }
+.pos-return-order-info { display:grid;min-width:0 }
+.pos-return-order-info strong { font-size:12.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.pos-return-order-info small { font-size:11px;color:var(--tinta-suave) }
+.pos-return-selected { display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap }
+.pos-return-selected strong { font-size:14px;color:#b35a1f }
+.pos-return-back { border:0;background:none;color:var(--rosa);font-weight:700;font-size:12.5px;cursor:pointer }
+.pos-return-item { display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(230,126,34,.2);border-radius:12px;background:#fff }
+.pos-return-item-info { display:grid;min-width:0 }
+.pos-return-item-info strong { font-size:12.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.pos-return-item-info small { font-size:11px;color:var(--tinta-suave) }
+.pos-return-qty { display:flex;align-items:center;gap:6px }
+.pos-return-qty button { width:26px;height:26px;border:1.5px solid rgba(230,126,34,.35);border-radius:8px;background:#fff;color:#b35a1f;font-weight:800;cursor:pointer }
+.pos-return-qty button:disabled { opacity:.4;cursor:not-allowed }
+.pos-return-qty button:hover:not(:disabled) { background:#e67e22;color:#fff }
+.pos-return-qty strong { min-width:18px;text-align:center }
+
+/* Barra de usuario del POS: acciones */
+.pos-user-bar-actions { display:flex;align-items:center;gap:10px;flex-wrap:wrap }
+.pos-bar-btn { display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid rgba(248,28,156,.3);border-radius:999px;background:#fff;color:var(--rosa);font-weight:700;font-size:13.5px;cursor:pointer;transition:all .15s ease }
+.pos-bar-btn:hover { background:var(--rosa-bg);border-color:var(--rosa) }
+.pos-held-count { display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--rosa);color:#fff;font-size:12px;font-weight:800 }
+
+/* Guardar ticket y tickets guardados */
+.pos-hold-btn { width:100%;padding:11px;border:1.5px dashed rgba(248,28,156,.4);border-radius:12px;background:#fff;color:var(--rosa);font-weight:700;cursor:pointer;transition:all .15s ease }
+.pos-hold-btn:hover:not(:disabled) { background:var(--rosa-bg);border-style:solid }
+.pos-hold-btn:disabled { opacity:.5;cursor:not-allowed }
+.pos-held-list { display:flex;flex-direction:column;gap:10px;max-height:50vh;overflow-y:auto }
+.pos-held-item { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid rgba(248,28,156,.18);border-radius:14px;background:#fffafc }
+.pos-held-info { display:grid;gap:2px;min-width:0 }
+.pos-held-info strong { font-size:17px;color:var(--rosa) }
+.pos-held-info small { color:var(--tinta-suave);font-size:12px }
+.pos-held-actions { display:flex;gap:8px;flex:none }
+.pos-held-actions .button { padding:9px 18px;font-size:14px }
+
+/* Vista dedicada de devoluciones */
+.pos-returns-view { flex:1;min-height:0;overflow-y:auto;padding:12px 24px 32px }
+.pos-returns-view .admin-card { margin-top:12px }
+.pos-returns-view .pos-return-orders { max-height:340px }
+
+/* Vista de devoluciones centrada */
+.pos-returns-view { display:flex;flex-direction:column;align-items:center }
+.pos-returns-view .admin-card { width:min(860px,100%);padding:26px 30px }
+.pos-returns-view .pos-alert { width:min(860px,100%);margin:0 0 12px 0 !important }
+.pos-returns-view .admin-card h2 { display:flex;align-items:center;gap:10px }
+.pos-returns-view .pos-return-form { margin:0 auto }
+.pos-returns-view .pos-return-orders { max-height:min(400px,50vh) }
+
+/* Filtros predefinidos de devoluciones */
+.pos-return-filters { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px }
+.pos-return-filters button { padding:8px 14px;border:1.5px solid rgba(230,126,34,.3);border-radius:999px;background:#fff;color:var(--tinta);font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease }
+.pos-return-filters button:hover { border-color:#e67e22;background:#fffaf5 }
+.pos-return-filters button.active { background:#e67e22;border-color:#e67e22;color:#fff;box-shadow:0 4px 12px rgba(230,126,34,.28) }

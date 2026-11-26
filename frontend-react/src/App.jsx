@@ -9,6 +9,7 @@ import Catalog from './pages/Catalog.jsx';
 import { CartPage, CheckoutPage } from './pages/Cart.jsx';
 import FAQ from './pages/FAQ.jsx';
 import FiestaPage from './pages/FiestaPage.jsx';
+import Pos from './pages/Pos.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import categories from './data/categories.js';
@@ -35,6 +36,7 @@ function ScrollAndRoutes() {
       <Route path="/carrito" element={<SiteLayout><CartPage /></SiteLayout>} />
       <Route path="/checkout" element={<SiteLayout><CheckoutPage /></SiteLayout>} />
       <Route path="/login" element={<Login />} />
+      <Route path="/caja" element={<Pos />} />
       <Route path="/admin" element={<AdminGuard><Admin /></AdminGuard>} />
       <Route path="/index.html" element={<Navigate to="/" replace />} />
       <Route path="/botana.html" element={<Navigate to="/botanas" replace />} />

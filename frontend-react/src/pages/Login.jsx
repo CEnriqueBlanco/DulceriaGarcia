@@ -63,7 +63,7 @@ export default function Login() {
 
       localStorage.setItem('dg_token', data.token);
       localStorage.setItem('dg_user', JSON.stringify(data.user));
-      navigate('/admin');
+      navigate(data.user.role === 'admin' ? '/admin' : '/caja');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -103,7 +103,7 @@ export default function Login() {
 
       localStorage.setItem('dg_token', data.token);
       localStorage.setItem('dg_user', JSON.stringify(data.user));
-      navigate('/admin');
+      navigate(data.user.role === 'admin' ? '/admin' : '/caja');
     } catch (err) {
       setError(err.message);
     } finally {

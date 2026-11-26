@@ -35,19 +35,24 @@ export default function SiteLayout({ children, isAdmin = false, onToggleSidebar 
     }
   };
 
+  const isPosView = isAdmin && !onToggleSidebar;
+
   return (
     <>
       <header className="site-header">
         <div className="header-left">
-          <button
-            className="menu-button"
-            type="button"
-            aria-label={isAdmin ? "Mostrar/Ocultar menú lateral" : "Abrir menú"}
-            onClick={handleMenuClick}
-          >
-            ☰
-          </button>
-          <NavLink
+          {(!isAdmin || onToggleSidebar) && (
+            <button
+              className="menu-button"
+              type="button"
+              aria-label={isAdmin ? "Mostrar/Ocultar menú lateral" : "Abrir menú"}
+              onClick={handleMenuClick}
+            >
+              ☰
+            </button>
+          )}
+          {!isPosView && (
+            <NavLink
             to={token ? "/admin" : "/login"}
             className="user-button"
             aria-label="Acceso administrativo y cajero"
@@ -58,6 +63,7 @@ export default function SiteLayout({ children, isAdmin = false, onToggleSidebar 
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </NavLink>
+          )}
         </div>
         <NavLink className="brand" to="/">
           DULCERÍA <img src="/img/logo.png" alt="" /> GARCÍA
@@ -115,7 +121,8 @@ export default function SiteLayout({ children, isAdmin = false, onToggleSidebar 
 
       <main>{children}</main>
 
-      <footer className="site-footer">
+      {!isAdmin && (
+        <footer className="site-footer">
         <div>
           <img src="/img/logoE.png" alt="Dulcería García" />
           <h2>Dirección</h2>
@@ -152,8 +159,9 @@ export default function SiteLayout({ children, isAdmin = false, onToggleSidebar 
           </a>
         </div>
       </footer>
+      )}
 
-      <ContactWidget />
+      {!isAdmin && <ContactWidget />}
       <CartDrawer open={cartOpen} onClose={closeCart} />
       {toast && (
         <div className="cart-toast" key={toast.id} role="status" aria-live="polite" aria-atomic="true">

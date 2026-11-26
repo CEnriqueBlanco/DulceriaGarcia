@@ -85,6 +85,17 @@ db.exec(`
         FOREIGN KEY (product_id) REFERENCES products(id)
     );
 
+    CREATE TABLE IF NOT EXISTS suppliers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        contact_name TEXT,
+        phone TEXT,
+        email TEXT,
+        notes TEXT,
+        active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         status TEXT NOT NULL DEFAULT 'pending',
@@ -107,6 +118,25 @@ db.exec(`
 const productColumns = db.prepare('PRAGMA table_info(products)').all().map(column => column.name);
 if (!productColumns.includes('subcategory')) {
     db.exec("ALTER TABLE products ADD COLUMN subcategory TEXT NOT NULL DEFAULT ''");
+}
+
+const stockColumns = db.prepare('PRAGMA table_info(stock_movements)').all().map(column => column.name);
+if (!stockColumns.includes('order_id')) {
+    db.exec('ALTER TABLE stock_movements ADD COLUMN order_id INTEGER REFERENCES orders(id)');
+}
+
+const orderColumns = db.prepare('PRAGMA table_info(orders)').all().map(column => column.name);
+if (!orderColumns.includes('payment')) {
+    db.exec('ALTER TABLE orders ADD COLUMN payment REAL');
+}
+if (!orderColumns.includes('payment_method')) {
+    db.exec("ALTER TABLE orders ADD COLUMN payment_method TEXT");
+}
+if (!orderColumns.includes('change_due')) {
+    db.exec('ALTER TABLE orders ADD COLUMN change_due REAL');
+}
+if (!orderColumns.includes('user_id')) {
+    db.exec('ALTER TABLE orders ADD COLUMN user_id INTEGER REFERENCES users(id)');
 }
 
 const categoryCount = db.prepare('SELECT COUNT(*) AS count FROM categories').get().count;

@@ -2,10 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import SiteLayout from '../components/SiteLayout.jsx';
 import AlertsTab from './admin/AlertsTab.jsx';
+import BackupTab from './admin/BackupTab.jsx';
 import EntriesTab from './admin/EntriesTab.jsx';
 import InventoryTab from './admin/InventoryTab.jsx';
 import MovementsTab from './admin/MovementsTab.jsx';
 import ProductsTab from './admin/ProductsTab.jsx';
+import ReportsTab from './admin/ReportsTab.jsx';
+import SuppliersTab from './admin/SuppliersTab.jsx';
 import UsersTab from './admin/UsersTab.jsx';
 
 const createEmptyProductForm = () => ({
@@ -48,8 +51,10 @@ export default function Admin() {
   const [entries, setEntries] = useState([]);
   const [movements, setMovements] = useState([]);
   const [users, setUsers] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [message, setMessage] = useState('');
+  const [supplierForm, setSupplierForm] = useState({ id: '', name: '', contact_name: '', phone: '', email: '', notes: '' });
   const [productForm, setProductForm] = useState(createEmptyProductForm);
   const [entryForm, setEntryForm] = useState({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10) });
   const [adjustment, setAdjustment] = useState({ product_id: '', quantity: 0, reason: '' });
@@ -67,14 +72,15 @@ export default function Admin() {
 
   const load = async () => {
     try {
-      const [categoryData, productData, inventoryData, entryData, movementData, userData, alertData] = await Promise.all([
+      const [categoryData, productData, inventoryData, entryData, movementData, userData, alertData, supplierData] = await Promise.all([
         api('/api/categories'),
         api('/api/admin/products'),
         api('/api/inventory'),
         api('/api/inventory/entries'),
         api('/api/inventory/movements'),
         api('/api/users'),
-        api('/api/inventory/alerts')
+        api('/api/inventory/alerts'),
+        api('/api/suppliers')
       ]);
       setCategoriesList(categoryData);
       setProducts(productData);
@@ -82,6 +88,7 @@ export default function Admin() {
       setEntries(entryData);
       setMovements(movementData);
       setUsers(userData);
+      setSuppliers(supplierData);
       setAlerts(alertData);
     } catch (error) {
       if (error.message.includes('sesión') || error.message.includes('Sesión')) {
@@ -197,6 +204,46 @@ export default function Admin() {
 
   const clearUserForm = () => setUserForm(createEmptyUserForm());
 
+  const emptySupplierForm = { id: '', name: '', contact_name: '', phone: '', email: '', notes: '' };
+
+  const saveSupplier = async event => {
+    event.preventDefault();
+    setMessage('');
+    try {
+      if (supplierForm.id) {
+        await api(`/api/suppliers/${supplierForm.id}`, { method: 'PUT', body: JSON.stringify(supplierForm) });
+        setMessage('Proveedor actualizado correctamente.');
+      } else {
+        await api('/api/suppliers', { method: 'POST', body: JSON.stringify(supplierForm) });
+        setMessage('Proveedor registrado correctamente.');
+      }
+      setSupplierForm(emptySupplierForm);
+      await load();
+    } catch (error) {
+      setMessage(error.message);
+    }
+  };
+
+  const editSupplier = target => setSupplierForm({
+    id: target.id,
+    name: target.name,
+    contact_name: target.contact_name || '',
+    phone: target.phone || '',
+    email: target.email || '',
+    notes: target.notes || ''
+  });
+
+  const clearSupplierForm = () => setSupplierForm(emptySupplierForm);
+
+  const toggleSupplier = async target => {
+    try {
+      await api(`/api/suppliers/${target.id}/status`, { method: 'PATCH' });
+      await load();
+    } catch (error) {
+      setMessage(error.message);
+    }
+  };
+
   const toggleUser = async target => {
     try {
       await api(`/api/users/${target.id}`, { method: 'PATCH', body: JSON.stringify({ active: !target.active }) });
@@ -225,6 +272,9 @@ export default function Admin() {
                 ['entries', 'ENTRADAS'],
                 ['movements', 'MOVIMIENTOS'],
                 ['users', 'USUARIOS'],
+                ['suppliers', 'PROVEEDORES'],
+                ['reports', 'REPORTES'],
+                ['backup', 'RESPALDOS'],
                 ['alerts', 'ALERTAS']
               ].map(([id, label]) => (
                 <button
@@ -292,6 +342,18 @@ export default function Admin() {
             editUser={editUser}
             toggleUser={toggleUser}
           />}
+          {tab === 'suppliers' && <SuppliersTab
+            suppliers={suppliers}
+            supplierForm={supplierForm}
+            setSupplierForm={setSupplierForm}
+            saveSupplier={saveSupplier}
+            clearSupplierForm={clearSupplierForm}
+            editSupplier={editSupplier}
+            toggleSupplier={toggleSupplier}
+            api={api}
+          />}
+          {tab === 'reports' && <ReportsTab api={api} />}
+          {tab === 'backup' && <BackupTab api={api} />}
           {tab === 'alerts' && <AlertsTab alerts={alerts} />}
         </main>
       </div>

@@ -601,8 +601,15 @@ app.get('/api/inventory/alerts', requireAuth, requireInventoryAccess, (_request,
 
 app.post('/api/orders', (request, response) => {
     const items = Array.isArray(request.body?.items) ? request.body.items : [];
+    const hasPayment = request.body?.payment !== undefined && request.body?.payment !== null && request.body?.payment !== '';
+    const payment = hasPayment ? Number(request.body.payment) : null;
+    const paymentMethod = String(request.body?.payment_method ?? 'efectivo').trim() || 'efectivo';
     if (!items.length) {
         response.status(400).json({ error: 'La orden debe incluir al menos un producto.' });
+        return;
+    }
+    if (hasPayment && (!Number.isFinite(payment) || payment < 0)) {
+        response.status(400).json({ error: 'El monto recibido no es válido.' });
         return;
     }
     try {
@@ -627,7 +634,21 @@ app.post('/api/orders', (request, response) => {
                 total += product.sale_price * quantity;
                 normalized.push({ product, quantity });
             }
-            const order = db.prepare("INSERT INTO orders (status, total) VALUES ('pending', ?)").run(total);
+            total = Number(total.toFixed(2));
+            if (hasPayment && payment < total) throw new Error('INSUFFICIENT_PAYMENT');
+            const change = hasPayment ? Number((payment - total).toFixed(2)) : null;
+            const status = hasPayment ? 'completed' : 'pending';
+            let cashierId = null;
+            try {
+                const authHeader = request.headers.authorization || '';
+                if (authHeader.startsWith('Bearer ')) {
+                    const payload = jwt.verify(authHeader.slice(7), jwtSecret);
+                    cashierId = payload.id;
+                }
+            } catch { cashierId = null; }
+            const order = db.prepare("INSERT INTO orders (status, total, payment, payment_method, change_due, user_id) VALUES (?, ?, ?, ?, ?, ?)")
+                .run(status, total, hasPayment ? payment : null, hasPayment ? paymentMethod : null, change, cashierId);
+            const orderItems = [];
             for (const { product, quantity } of normalized) {
                 db.prepare('INSERT INTO order_items (order_id, product_id, product_name, quantity, unit_price) VALUES (?, ?, ?, ?, ?)')
                     .run(order.lastInsertRowid, product.id, product.name, quantity, product.sale_price);
@@ -637,8 +658,23 @@ app.post('/api/orders', (request, response) => {
                     INSERT INTO stock_movements (product_id, type, quantity, reason, previous_stock, new_stock)
                     VALUES (?, 'sale', ?, 'Venta en punto de venta', ?, ?)
                 `).run(product.id, quantity, product.stock, product.stock - quantity);
+                orderItems.push({
+                    product_id: product.id,
+                    product_name: product.name,
+                    quantity,
+                    unit_price: product.sale_price,
+                    line_total: Number((product.sale_price * quantity).toFixed(2))
+                });
             }
-            return { id: order.lastInsertRowid, status: 'pending', total };
+            return {
+                id: order.lastInsertRowid,
+                status,
+                total,
+                payment: hasPayment ? payment : null,
+                payment_method: hasPayment ? paymentMethod : null,
+                change_due: change,
+                items: orderItems
+            };
         });
         response.status(201).json(transaction());
     } catch (error) {
@@ -646,8 +682,302 @@ app.post('/api/orders', (request, response) => {
             response.status(409).json({ error: 'No hay existencias suficientes para completar la venta.' });
             return;
         }
+        if (error.message === 'INSUFFICIENT_PAYMENT') {
+            response.status(400).json({ error: 'El monto recibido es menor al total de la venta.' });
+            return;
+        }
         response.status(400).json({ error: 'Hay un producto inválido en la orden.' });
     }
+});
+
+// Detalle de una venta (para reimprimir ticket)
+app.get('/api/orders/:id', requireAuth, requireInventoryAccess, (request, response) => {
+    const order = db.prepare(`
+        SELECT o.*, u.name AS user_name
+        FROM orders o LEFT JOIN users u ON u.id = o.user_id
+        WHERE o.id = ?
+    `).get(Number(request.params.id));
+    if (!order) {
+        response.status(404).json({ error: 'Venta no encontrada.' });
+        return;
+    }
+    order.items = db.prepare('SELECT product_id, product_name, quantity, unit_price FROM order_items WHERE order_id = ?').all(order.id);
+    response.json(order);
+});
+
+// Reportes de ventas y ganancias (HU-07)
+function reportPeriodCondition(period) {
+    if (period === 'week') return "o.created_at >= datetime('now','localtime','-6 days','start of day')";
+    if (period === 'month') return "date(o.created_at,'localtime') >= date('now','localtime','start of month')";
+    return "date(o.created_at,'localtime') = date('now','localtime')";
+}
+
+app.get('/api/reports/sales', requireAuth, requireAdmin, (request, response) => {
+    const period = ['day', 'week', 'month'].includes(request.query.period) ? request.query.period : 'day';
+    const condition = reportPeriodCondition(period);
+    const totals = db.prepare(`
+        SELECT COUNT(DISTINCT o.id) AS orders_count,
+               COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS revenue,
+               COALESCE(SUM(oi.quantity * COALESCE(p.purchase_price, 0)), 0) AS cost,
+               COALESCE(SUM(oi.quantity * (oi.unit_price - COALESCE(p.purchase_price, 0))), 0) AS profit
+        FROM orders o
+        JOIN order_items oi ON oi.order_id = o.id
+        LEFT JOIN products p ON p.id = oi.product_id
+        WHERE o.status = 'completed' AND ${condition}
+    `).get();
+    const sales = db.prepare(`
+        SELECT o.id, o.created_at, o.total, o.payment, o.change_due, o.payment_method,
+               (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS items_count,
+               (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) AS units_sold
+        FROM orders o
+        WHERE o.status = 'completed' AND ${condition}
+        ORDER BY o.created_at DESC
+    `).all();
+    const byMethod = db.prepare(`
+        SELECT COALESCE(o.payment_method, 'no registrado') AS method,
+               COUNT(*) AS sales_count,
+               COALESCE(SUM(o.total), 0) AS total
+        FROM orders o
+        WHERE o.status = 'completed' AND ${condition}
+        GROUP BY o.payment_method
+        ORDER BY total DESC
+    `).all();
+    response.json({ period, totals, sales, byMethod });
+});
+
+// Productos más vendidos (HU-08)
+app.get('/api/reports/top-products', requireAuth, requireAdmin, (request, response) => {
+    const period = ['day', 'week', 'month'].includes(request.query.period) ? request.query.period : 'day';
+    const top = db.prepare(`
+        SELECT oi.product_name AS name,
+               COALESCE(p.code, '') AS code,
+               SUM(oi.quantity) AS units_sold,
+               SUM(oi.quantity * oi.unit_price) AS revenue,
+               SUM(oi.quantity * (oi.unit_price - COALESCE(p.purchase_price, 0))) AS profit
+        FROM order_items oi
+        JOIN orders o ON o.id = oi.order_id
+        LEFT JOIN products p ON p.id = oi.product_id
+        WHERE o.status = 'completed' AND ${reportPeriodCondition(period)}
+        GROUP BY oi.product_name
+        ORDER BY units_sold DESC, revenue DESC
+        LIMIT 10
+    `).all();
+    response.json(top);
+});
+
+// ===== PROVEEDORES (HU-09) =====
+app.get('/api/suppliers', requireAuth, requireAdmin, (_request, response) => {
+    response.json(db.prepare('SELECT * FROM suppliers ORDER BY name').all());
+});
+
+app.post('/api/suppliers', requireAuth, requireAdmin, (request, response) => {
+    const { name, contact_name = '', phone = '', email = '', notes = '' } = request.body ?? {};
+    if (!String(name ?? '').trim()) {
+        response.status(400).json({ error: 'El nombre del proveedor es obligatorio.' });
+        return;
+    }
+    const result = db.prepare(`
+        INSERT INTO suppliers (name, contact_name, phone, email, notes)
+        VALUES (?, ?, ?, ?, ?)
+    `).run(String(name).trim(), String(contact_name).trim(), String(phone).trim(), String(email).trim(), String(notes).trim());
+    response.status(201).json(db.prepare('SELECT * FROM suppliers WHERE id = ?').get(result.lastInsertRowid));
+});
+
+app.put('/api/suppliers/:id', requireAuth, requireAdmin, (request, response) => {
+    const supplier = db.prepare('SELECT * FROM suppliers WHERE id = ?').get(Number(request.params.id));
+    if (!supplier) {
+        response.status(404).json({ error: 'Proveedor no encontrado.' });
+        return;
+    }
+    const { name, contact_name = '', phone = '', email = '', notes = '' } = request.body ?? {};
+    if (!String(name ?? '').trim()) {
+        response.status(400).json({ error: 'El nombre del proveedor es obligatorio.' });
+        return;
+    }
+    db.prepare(`
+        UPDATE suppliers SET name = ?, contact_name = ?, phone = ?, email = ?, notes = ? WHERE id = ?
+    `).run(String(name).trim(), String(contact_name).trim(), String(phone).trim(), String(email).trim(), String(notes).trim(), supplier.id);
+    response.json(db.prepare('SELECT * FROM suppliers WHERE id = ?').get(supplier.id));
+});
+
+app.patch('/api/suppliers/:id/status', requireAuth, requireAdmin, (request, response) => {
+    const supplier = db.prepare('SELECT * FROM suppliers WHERE id = ?').get(Number(request.params.id));
+    if (!supplier) {
+        response.status(404).json({ error: 'Proveedor no encontrado.' });
+        return;
+    }
+    db.prepare('UPDATE suppliers SET active = ? WHERE id = ?').run(supplier.active ? 0 : 1, supplier.id);
+    response.json(db.prepare('SELECT * FROM suppliers WHERE id = ?').get(supplier.id));
+});
+
+// ===== RESPALDO DE BASE DE DATOS (HU-10) =====
+const databaseFilePath = process.env.DATABASE_PATH || path.resolve(scriptDir, '../data/dulceria.sqlite');
+const backupsDirectory = path.resolve(scriptDir, '../data/backups');
+
+app.get('/api/admin/backups', requireAuth, requireAdmin, (_request, response) => {
+    try {
+        if (!fs.existsSync(backupsDirectory)) {
+            response.json([]);
+            return;
+        }
+        const files = fs.readdirSync(backupsDirectory)
+            .filter(file => file.endsWith('.sqlite'))
+            .map(file => {
+                const stats = fs.statSync(path.join(backupsDirectory, file));
+                return { file, size_kb: Math.round(stats.size / 1024), created_at: stats.mtime.toISOString() };
+            })
+            .sort((a, b) => b.created_at.localeCompare(a.created_at));
+        response.json(files);
+    } catch (error) {
+        console.error(error);
+        response.status(500).json({ error: 'No se pudieron listar los respaldos.' });
+    }
+});
+
+app.post('/api/admin/backup', requireAuth, requireAdmin, (_request, response) => {
+    try {
+        db.pragma('wal_checkpoint(TRUNCATE)');
+        fs.mkdirSync(backupsDirectory, { recursive: true });
+        const fileName = `dulceria-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.sqlite`;
+        fs.copyFileSync(databaseFilePath, path.join(backupsDirectory, fileName));
+        response.status(201).json({ message: `Respaldo creado correctamente: ${fileName}`, file: fileName });
+    } catch (error) {
+        console.error(error);
+        response.status(500).json({ error: 'No se pudo generar el respaldo.' });
+    }
+});
+
+// Devolución de productos vinculada a una venta (HU-13)
+app.post('/api/inventory/returns', requireAuth, requireInventoryAccess, (request, response) => {
+    const { order_id, product_id, quantity, reason } = request.body ?? {};
+    const orderId = Number(order_id);
+    const productId = Number(product_id);
+    const returnQuantity = Number(quantity);
+    if (!Number.isInteger(orderId) || !Number.isInteger(productId) || !Number.isInteger(returnQuantity)
+        || returnQuantity <= 0 || !String(reason ?? '').trim()) {
+        response.status(400).json({ error: 'Venta, producto, cantidad y motivo son obligatorios para la devolución.' });
+        return;
+    }
+    const order = db.prepare("SELECT * FROM orders WHERE id = ? AND status = 'completed'").get(orderId);
+    if (!order) {
+        response.status(404).json({ error: 'No se encontró una venta cobrada con ese folio.' });
+        return;
+    }
+    const soldItem = db.prepare(
+        'SELECT * FROM order_items WHERE order_id = ? AND product_id = ?'
+    ).get(orderId, productId);
+    if (!soldItem) {
+        response.status(400).json({ error: 'Ese producto no pertenece a la venta seleccionada.' });
+        return;
+    }
+    const alreadyReturned = db.prepare(`
+        SELECT COALESCE(SUM(quantity), 0) AS total
+        FROM stock_movements
+        WHERE order_id = ? AND product_id = ? AND type = 'return'
+    `).get(orderId, productId).total;
+    if (returnQuantity > soldItem.quantity - alreadyReturned) {
+        response.status(400).json({
+            error: `Solo puedes devolver ${soldItem.quantity - alreadyReturned} unidad(es) de este producto en esa venta (vendidas: ${soldItem.quantity}, ya devueltas: ${alreadyReturned}).`
+        });
+        return;
+    }
+    const product = db.prepare('SELECT * FROM products WHERE id = ?').get(productId);
+    if (!product) {
+        response.status(404).json({ error: 'Producto no encontrado.' });
+        return;
+    }
+    const transaction = db.transaction(() => {
+        const newStock = product.stock + returnQuantity;
+        db.prepare('UPDATE products SET stock = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').run(newStock, productId);
+        db.prepare(`
+            INSERT INTO stock_movements (product_id, user_id, type, quantity, reason, previous_stock, new_stock, order_id)
+            VALUES (?, ?, 'return', ?, ?, ?, ?, ?)
+        `).run(productId, request.user.id, returnQuantity, `Devolución venta #${orderId}: ${String(reason).trim()}`, product.stock, newStock, orderId);
+        return newStock;
+    });
+    transaction();
+    response.json({
+        product: db.prepare('SELECT * FROM products WHERE id = ?').get(productId),
+        returned: returnQuantity,
+        remaining: soldItem.quantity - alreadyReturned - returnQuantity
+    });
+});
+
+// Listado/búsqueda de ventas para devoluciones (HU-13)
+app.get('/api/orders', requireAuth, requireInventoryAccess, (request, response) => {
+    const search = String(request.query.search ?? '').trim();
+    const period = String(request.query.period ?? '').trim();
+    const onlyMine = request.query.mine === '1';
+    const onlyPending = request.query.pending === '1';
+    const parameters = [];
+    let where = "o.status = 'completed'";
+    if (period === 'day') where += " AND date(o.created_at,'localtime') = date('now','localtime')";
+    if (period === 'week') where += " AND o.created_at >= datetime('now','localtime','-6 days','start of day')";
+    if (onlyMine) {
+        where += ' AND o.user_id = ?';
+        parameters.push(request.user.id);
+    }
+    if (onlyPending) {
+        where += ` AND EXISTS (
+            SELECT 1 FROM order_items oi3
+            WHERE oi3.order_id = o.id
+              AND oi3.quantity > COALESCE((SELECT SUM(sm.quantity) FROM stock_movements sm
+                  WHERE sm.order_id = o.id AND sm.product_id = oi3.product_id AND sm.type = 'return'), 0)
+        )`;
+    }
+    if (search) {
+        where += ' AND (CAST(o.id AS TEXT) = ? OR LOWER(COALESCE(u.name, \"\")) LIKE ? OR EXISTS (SELECT 1 FROM order_items oi2 WHERE oi2.order_id = o.id AND LOWER(oi2.product_name) LIKE ?))';
+        parameters.push(search, `%${search.toLowerCase()}%`, `%${search.toLowerCase()}%`);
+    }
+    const orders = db.prepare(`
+        SELECT o.id, o.created_at, o.total, o.payment_method, u.name AS user_name,
+               (
+                   SELECT JSON_GROUP_ARRAY(JSON_OBJECT('product_id', oi.product_id, 'product_name', oi.product_name, 'quantity', oi.quantity, 'unit_price', oi.unit_price, 'returned',
+                       COALESCE((SELECT SUM(sm.quantity) FROM stock_movements sm WHERE sm.order_id = o.id AND sm.product_id = oi.product_id AND sm.type = 'return'), 0)
+                   ))
+                   FROM order_items oi WHERE oi.order_id = o.id
+               ) AS items_json
+        FROM orders o LEFT JOIN users u ON u.id = o.user_id
+        WHERE ${where}
+        ORDER BY o.created_at DESC
+        LIMIT 25
+    `).all(...parameters);
+    response.json(orders.map(order => ({
+        id: order.id,
+        created_at: order.created_at,
+        total: order.total,
+        payment_method: order.payment_method,
+        user_name: order.user_name,
+        items: JSON.parse(order.items_json)
+    })));
+});
+
+// Corte de caja del día (HU-14)
+app.get('/api/pos/day-summary', requireAuth, requireInventoryAccess, (_request, response) => {
+    const condition = "o.status = 'completed' AND date(o.created_at,'localtime') = date('now','localtime')";
+    const totals = db.prepare(`
+        SELECT COUNT(DISTINCT o.id) AS sales_count,
+               COALESCE(SUM(oi.quantity), 0) AS units_sold,
+               COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS total_collected
+        FROM orders o JOIN order_items oi ON oi.order_id = o.id
+        WHERE ${condition}
+    `).get();
+    const byMethod = db.prepare(`
+        SELECT o.payment_method AS method, COUNT(*) AS sales_count, COALESCE(SUM(o.total), 0) AS total
+        FROM orders o
+        WHERE ${condition}
+        GROUP BY o.payment_method
+    `).all();
+    const recentSales = db.prepare(`
+        SELECT o.id, o.created_at, o.total, o.payment_method,
+               (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) AS units_sold
+        FROM orders o
+        WHERE ${condition}
+        ORDER BY o.created_at DESC
+        LIMIT 10
+    `).all();
+    const cashExpected = byMethod.find(m => m.method === 'efectivo')?.total ?? 0;
+    response.json({ totals, byMethod, recentSales, cash_expected: Number(cashExpected.toFixed(2)) });
 });
 
 app.use(express.static(frontendPath));

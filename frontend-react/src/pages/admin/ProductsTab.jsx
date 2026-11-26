@@ -118,7 +118,7 @@ export default function ProductsTab({
   // SI NO ESTAMOS EDITANDO, SE MUESTRA LA VISTA HABITUAL DE ALTA Y LISTADO
   return (
     <section>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
+      <div className="admin-page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '10px' }}>
         <div>
           <h2 style={{ margin: 0 }}>Catálogo de Productos</h2>
           <p style={{ margin: '4px 0 0 0', color: '#666', fontSize: '0.95rem' }}>

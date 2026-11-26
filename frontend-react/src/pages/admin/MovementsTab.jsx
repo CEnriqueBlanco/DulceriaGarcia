@@ -20,13 +20,13 @@ export default function MovementsTab({ movements }) {
   const getTypeBadge = type => {
     switch (type) {
       case 'entry':
-        return <span className="badge" style={{ backgroundColor: '#2ecc71', color: '#fff' }}>Entrada</span>;
+        return <span className="movement-badge movement-entry">Entrada</span>;
       case 'sale':
-        return <span className="badge" style={{ backgroundColor: '#3498db', color: '#fff' }}>Venta</span>;
+        return <span className="movement-badge movement-sale">Venta</span>;
       case 'adjustment':
-        return <span className="badge" style={{ backgroundColor: '#e67e22', color: '#fff' }}>Ajuste</span>;
+        return <span className="movement-badge movement-adjustment">Ajuste</span>;
       case 'return':
-        return <span className="badge" style={{ backgroundColor: '#e74c3c', color: '#fff' }}>Devolución</span>;
+        return <span className="movement-badge movement-return">Devolución</span>;
       default:
         return <span className="badge">{type}</span>;
     }
@@ -34,24 +34,33 @@ export default function MovementsTab({ movements }) {
 
   return (
     <section>
-      <h2>Historial de Movimientos de Inventario (Kardex)</h2>
-      <div className="admin-card">
-        <p style={{ color: '#666', fontSize: '0.95rem' }}>
-          Registro de auditoría de todas las entradas, salidas por venta, ajustes de stock y mermas.
-        </p>
+      <div className="admin-page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '10px' }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Historial de Movimientos (Kardex)</h2>
+          <p style={{ margin: '4px 0 0 0', color: '#666', fontSize: '0.95rem' }}>
+            Registro de auditoría de todas las entradas, salidas por venta, ajustes de stock y mermas.
+          </p>
+        </div>
+        <div className="filter-stats-badge">
+          {filteredMovements.length} de {movements.length} movimientos
+        </div>
+      </div>
 
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem', alignItems: 'center' }}>
-          <label style={{ flex: '1', minWidth: '220px' }}>
-            Buscar por producto, código, usuario o motivo:
+      <div className="admin-card">
+        {/* FILTROS Y BÚSQUEDA */}
+        <div className="admin-filter-bar">
+          <div className="filter-input-wrap">
+            <span className="filter-icon">🔍</span>
             <input
               type="search"
-              placeholder="Ej. Paleta, admin, merma..."
+              placeholder="Buscar por producto, código, usuario o motivo..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
             />
-          </label>
-          <label style={{ minWidth: '180px' }}>
-            Filtrar por tipo de movimiento:
+          </div>
+
+          <div className="filter-select-wrap">
+            <span className="filter-icon">🔄</span>
             <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}>
               <option value="">Todos los tipos</option>
               <option value="entry">Entradas</option>
@@ -59,13 +68,11 @@ export default function MovementsTab({ movements }) {
               <option value="adjustment">Ajustes</option>
               <option value="return">Devoluciones</option>
             </select>
-          </label>
-          <span style={{ fontSize: '0.9rem', color: '#666', marginTop: '1.2rem' }}>
-            Mostrando {filteredMovements.length} de {movements.length} movimientos
-          </span>
+          </div>
         </div>
 
-        <div className="table-wrap">
+        {/* TABLA DE MOVIMIENTOS */}
+        <div className="table-wrap admin-styled-table">
           <table>
             <thead>
               <tr>

@@ -1,8 +1,87 @@
 import { useState, useMemo } from 'react';
 
+function AdjustProductView({ product, adjustment, setAdjustment, saveAdjustment, onBack }) {
+  return (
+    <div className="admin-edit-view">
+      <div className="admin-edit-header">
+        <button type="button" className="admin-back-btn" onClick={onBack}>
+          ← Regresar al inventario
+        </button>
+        <div style={{ marginTop: '12px' }}>
+          <h2 style={{ margin: 0 }}>Ajustar Stock: <span style={{ color: 'var(--rosa)' }}>{product.name}</span></h2>
+          <p style={{ color: '#666', margin: '4px 0 0 0' }}>
+            Registra la existencia real del producto tras un conteo físico, merma o corrección autorizada.
+          </p>
+        </div>
+      </div>
+
+      <div className="admin-card" style={{ marginTop: '20px' }}>
+        {/* Resumen del producto */}
+        <div className="adjust-product-summary">
+          <div className="summary-item">
+            <small>Código</small>
+            <code>{product.code}</code>
+          </div>
+          <div className="summary-item">
+            <small>Categoría</small>
+            <span className="category-pill">{product.category_name || '—'}</span>
+          </div>
+          <div className="summary-item">
+            <small>Existencia actual</small>
+            <strong>{product.stock}</strong>
+          </div>
+          <div className="summary-item">
+            <small>Stock mínimo</small>
+            <strong>{product.minimum_stock}</strong>
+          </div>
+          <div className="summary-item">
+            <small>Estado</small>
+            <span className={product.stock === 0 || product.stock <= product.minimum_stock ? 'badge low' : 'badge'}>
+              {product.stock === 0 ? 'Sin stock' : product.stock <= product.minimum_stock ? 'Crítico' : 'Normal'}
+            </span>
+          </div>
+        </div>
+
+        <form className="admin-form-grid" onSubmit={saveAdjustment}>
+          <div className="form-group">
+            <label>Existencia real nueva</label>
+            <input
+              type="number"
+              min="0"
+              value={adjustment.quantity}
+              onChange={e => setAdjustment({ ...adjustment, quantity: e.target.value })}
+              required
+            />
+          </div>
+
+          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+            <label>Motivo o justificación del ajuste</label>
+            <input
+              value={adjustment.reason}
+              onChange={e => setAdjustment({ ...adjustment, reason: e.target.value })}
+              placeholder="Ej. Conteo físico, producto dañado, merma"
+              required
+            />
+          </div>
+
+          <div className="form-actions-full">
+            <button className="button primary" type="submit">
+              Guardar Ajuste
+            </button>
+            <button type="button" className="btn-cancel" onClick={onBack}>
+              ✕ Cancelar y Regresar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function InventoryTab({ inventory, adjustment, setAdjustment, saveAdjustment }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [adjustingProduct, setAdjustingProduct] = useState(null);
 
   const filteredInventory = useMemo(() => {
     return inventory.filter(product => {
@@ -26,74 +105,51 @@ export default function InventoryTab({ inventory, adjustment, setAdjustment, sav
       quantity: product.stock,
       reason: ''
     });
+    setAdjustingProduct(product);
   };
+
+  // SI ESTAMOS AJUSTANDO UN PRODUCTO, SE MUESTRA LA VISTA DEDICADA
+  if (adjustingProduct) {
+    return (
+      <AdjustProductView
+        product={inventory.find(p => String(p.id) === String(adjustingProduct.id)) || adjustingProduct}
+        adjustment={adjustment}
+        setAdjustment={setAdjustment}
+        saveAdjustment={saveAdjustment}
+        onBack={() => setAdjustingProduct(null)}
+      />
+    );
+  }
 
   return (
     <section>
-      <h2>Control y ajuste de inventario</h2>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '10px' }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Control y Ajuste de Inventario</h2>
+          <p style={{ margin: '4px 0 0 0', color: '#666', fontSize: '0.95rem' }}>
+            Consulta existencias y envía productos a ajuste con su justificación.
+          </p>
+        </div>
+        <div className="filter-stats-badge">
+          {filteredInventory.length} de {inventory.length} productos
+        </div>
+      </div>
+
       <div className="admin-card">
-        <h3>Registrar ajuste manual</h3>
-        <p style={{ fontSize: '0.9rem', color: '#666', marginTop: '-0.5rem' }}>
-          Para correcciones por conteo físico, mermas o justificaciones autorizadas.
-        </p>
-        <form className="admin-grid" onSubmit={saveAdjustment}>
-          <label>Producto a ajustar
-            <select
-              value={adjustment.product_id}
-              onChange={e => {
-                const prod = inventory.find(p => String(p.id) === e.target.value);
-                setAdjustment({
-                  ...adjustment,
-                  product_id: e.target.value,
-                  quantity: prod ? prod.stock : 0
-                });
-              }}
-              required
-            >
-              <option value="">Seleccionar producto</option>
-              {inventory.map(product => (
-                <option value={product.id} key={product.id}>
-                  {product.code} - {product.name} (Actual: {product.stock})
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>Existencia real nueva
-            <input
-              type="number"
-              min="0"
-              value={adjustment.quantity}
-              onChange={e => setAdjustment({ ...adjustment, quantity: e.target.value })}
-              required
-            />
-          </label>
-          <label>Motivo o justificación del ajuste
-            <input
-              value={adjustment.reason}
-              onChange={e => setAdjustment({ ...adjustment, reason: e.target.value })}
-              placeholder="Ej. Conteo físico, producto dañado, merma"
-              required
-            />
-          </label>
-          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-            <button className="button primary" type="submit">Guardar ajuste</button>
-          </div>
-        </form>
-
-        <hr style={{ margin: '1.5rem 0', borderColor: 'var(--color-border, #eee)' }} />
-
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem', alignItems: 'center' }}>
-          <label style={{ flex: '1', minWidth: '220px' }}>
-            Buscar por producto, código o categoría:
+        {/* FILTROS Y BÚSQUEDA */}
+        <div className="admin-filter-bar">
+          <div className="filter-input-wrap">
+            <span className="filter-icon">🔍</span>
             <input
               type="search"
-              placeholder="Ej. Chocolate, DG-..."
+              placeholder="Buscar por producto, código o categoría..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
             />
-          </label>
-          <label style={{ minWidth: '180px' }}>
-            Filtrar por nivel de stock:
+          </div>
+
+          <div className="filter-select-wrap">
+            <span className="filter-icon">📦</span>
             <select
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
@@ -103,13 +159,11 @@ export default function InventoryTab({ inventory, adjustment, setAdjustment, sav
               <option value="out">Sin stock (0 piezas)</option>
               <option value="ok">Stock adecuado</option>
             </select>
-          </label>
-          <span style={{ fontSize: '0.9rem', color: '#666', marginTop: '1.2rem' }}>
-            Mostrando {filteredInventory.length} de {inventory.length} productos
-          </span>
+          </div>
         </div>
 
-        <div className="table-wrap">
+        {/* TABLA DE INVENTARIO */}
+        <div className="table-wrap admin-styled-table">
           <table>
             <thead>
               <tr>
@@ -125,7 +179,7 @@ export default function InventoryTab({ inventory, adjustment, setAdjustment, sav
             <tbody>
               {filteredInventory.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '1.5rem' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: '#888' }}>
                     No se encontraron productos que coincidan con los filtros.
                   </td>
                 </tr>
@@ -137,16 +191,16 @@ export default function InventoryTab({ inventory, adjustment, setAdjustment, sav
                     <tr key={product.id}>
                       <td><code>{product.code}</code></td>
                       <td><strong>{product.name}</strong></td>
-                      <td>{product.category_name}</td>
+                      <td><span className="category-pill">{product.category_name || '—'}</span></td>
                       <td><strong>{product.stock}</strong></td>
                       <td>{product.minimum_stock}</td>
                       <td>
-                        <span className={isOut ? 'badge low' : isCritical ? 'badge low' : 'badge'}>
+                        <span className={isOut || isCritical ? 'badge low' : 'badge'}>
                           {isOut ? 'Sin stock' : isCritical ? 'Crítico' : 'Normal'}
                         </span>
                       </td>
                       <td>
-                        <button type="button" onClick={() => selectForAdjustment(product)}>
+                        <button type="button" className="action-btn-edit" onClick={() => selectForAdjustment(product)}>
                           Ajustar
                         </button>
                       </td>

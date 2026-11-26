@@ -175,7 +175,7 @@ export default function EntriesTab({ inventory, entries, entryForm, setEntryForm
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem' }}>
             <strong style={{ fontSize: '1.1rem' }}>Total de la compra: ${totalEntry.toFixed(2)}</strong>
             <button
-              className="primary"
+              className="button primary"
               type="button"
               disabled={items.length === 0}
               onClick={handleSubmitEntry}

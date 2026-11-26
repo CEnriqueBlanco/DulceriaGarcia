@@ -125,7 +125,7 @@ export default function Login() {
             <label htmlFor="regName">Nombre completo</label>
             <input
               id="regName"
-              placeholder="Ej. Paola Becerra"
+              placeholder="Nombre y apellidos"
               value={regForm.name}
               onChange={e => setRegForm({ ...regForm, name: e.target.value })}
               required
@@ -134,7 +134,7 @@ export default function Login() {
             <label htmlFor="regUsername">Usuario (login)</label>
             <input
               id="regUsername"
-              placeholder="Ej. paola"
+              placeholder="usuario.login"
               value={regForm.username}
               onChange={e => setRegForm({ ...regForm, username: e.target.value })}
               required

@@ -1,0 +1,336 @@
+:root {
+  --rosa: #f81c9c;
+  --rosa-fuerte: #f94d9c;
+  --rosa-suave: #ff8fb1;
+  --rosa-claro: #ffc1e3;
+  --rosa-bg: #fff4f9;
+  --tinta: #2b1530;
+  --tinta-suave: #6b5570;
+  --blanco: #fff;
+  --grad: linear-gradient(135deg, #ffc1e3, #ff8fb1 45%, #f94d9c);
+  --sombra-1: 0 2px 8px rgba(43,21,48,.06);
+  --sombra-2: 0 8px 24px rgba(248,28,156,.14);
+  --sombra-3: 0 16px 40px rgba(248,28,156,.22);
+  --radio: 18px;
+}
+
+.site-header {
+  position: sticky; top: 0; z-index: 900; height: 74px;
+  display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+  padding: 10px 18px; background: rgba(255,255,255,.92);
+  backdrop-filter: blur(14px); border-bottom: 1px solid rgba(248,28,156,.18);
+  box-shadow: 0 4px 20px rgba(248,28,156,.10);
+}
+.menu-button, .cart-button { border: 0; text-decoration: none; display: grid; place-items: center; }
+.menu-button { width:44px;height:44px;border-radius:12px;background:var(--rosa-bg);color:var(--rosa);border:2px solid rgba(248,28,156,.35);font-size:26px;cursor:pointer }
+.brand { justify-self:center;color:var(--tinta);text-decoration:none;font-family:"Lilita One",sans-serif;font-size:clamp(20px,4vw,28px);letter-spacing:.5px }
+.brand img { width:46px;height:40px;vertical-align:middle }
+.cart-button { position:relative;width:44px;height:44px;border-radius:14px;background:var(--rosa);box-shadow:0 4px 14px rgba(248,28,156,.35);font-size:20px }
+.cart-count { position:absolute;top:-8px;right:-8px;min-width:21px;height:21px;padding:2px 5px;border:2px solid #fff;border-radius:999px;background:var(--tinta);color:#fff;font-size:11px;font-family:"Lilita One",sans-serif }
+.menu-backdrop { position:fixed;z-index:940;inset:0;border:0;background:rgba(43,21,48,.42);cursor:pointer }
+.side-menu { position:fixed;z-index:950;left:0;top:0;width:min(290px,84vw);height:100vh;transform:translateX(-105%);transition:.25s ease;background:white;border-right:6px solid var(--rosa);box-shadow:20px 0 60px rgba(43,21,48,.25) }
+.side-menu.open { transform:translateX(0) }
+.side-menu nav { display:flex;flex-direction:column;padding:72px 14px 20px;gap:4px }
+.side-menu nav a { color:var(--tinta);text-decoration:none;padding:14px 18px;border-radius:12px;font-weight:600 }
+.side-menu nav a:hover,.side-menu nav a.active { background:rgba(248,28,156,.10);color:var(--rosa) }
+.menu-close { position:absolute;right:16px;top:14px;border:0;background:transparent;color:var(--rosa);font-size:32px;cursor:pointer;transition:transform .2s ease }
+.menu-close:hover,.cart-drawer-close:hover,.cart-toast-close:hover { transform:rotate(90deg) }
+.menu-close:focus-visible,.cart-drawer-close:focus-visible,.cart-toast-close:focus-visible,.cart-drawer-remove:focus-visible { outline:3px solid var(--rosa);outline-offset:3px }
+
+.hero { min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;padding:64px max(6vw,24px);background:radial-gradient(circle at right,#ffc1e3 0,transparent 38%),linear-gradient(135deg,#fff 0,#fff4f9 100%) }
+.hero-copy { max-width:660px }
+.hero-badge { display:inline-block;padding:8px 14px;border:1.5px solid rgba(248,28,156,.25);border-radius:999px;background:#fff;color:var(--rosa);font-weight:700 }
+.hero h1 { margin:18px 0;font-family:"Lilita One",sans-serif;font-size:clamp(42px,6vw,72px);line-height:1.05;color:var(--tinta) }
+.hero h1 em { color:var(--rosa);font-style:normal }
+.hero-copy > p { max-width:600px;font-size:18px;color:var(--tinta-suave) }
+.hero > img { width:100%;max-height:430px;object-fit:cover;border:6px solid #fff;border-radius:28px;box-shadow:var(--sombra-3) }
+.hero-actions { display:flex;flex-wrap:wrap;gap:12px;margin-top:24px }
+.button { display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:700;cursor:pointer }
+.button.primary,.primary { background:linear-gradient(135deg,var(--rosa),var(--rosa-fuerte));color:#fff;box-shadow:var(--sombra-2) }
+.button.secondary { border:2px solid rgba(248,28,156,.35);background:#fff;color:var(--rosa) }
+.button:disabled { opacity:.55;cursor:not-allowed }
+
+.section { max-width:1180px;margin:auto;padding:58px 24px }
+.section > h1,.section > h2 { font-family:"Lilita One",sans-serif;text-align:center;color:var(--tinta) }
+.section > h2 { font-size:38px }
+.category-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px }
+.category-card { border:1.5px solid rgba(248,28,156,.16);border-radius:var(--radio);background:#fff;text-decoration:none;color:var(--tinta);text-align:center;padding:18px;box-shadow:var(--sombra-1);transition:.25s }
+.category-card:hover { transform:translateY(-5px);border-color:var(--rosa);box-shadow:var(--sombra-2) }
+.category-card img { width:100%;height:170px;object-fit:contain }
+.category-card h3 { font-family:"Lilita One",sans-serif;color:var(--rosa);font-size:24px }
+.location { padding:52px 24px 70px;text-align:center;background:white }
+.location h2 { font-family:"Lilita One",sans-serif;font-size:38px }
+.location iframe { display:block;width:min(900px,100%);height:380px;margin:20px auto;border:6px solid #fff;border-radius:24px;box-shadow:var(--sombra-3) }
+
+.catalog-page { max-width:none;background:var(--rosa-bg) }
+.page-banner { text-align:center;margin:-58px calc(50% - 50vw) 32px;padding:58px 24px;background:linear-gradient(135deg,#fff 0,#ffc1e3 100%) }
+.page-banner span { color:var(--rosa);font-weight:700 }
+.page-banner h1 { margin:8px 0;font-family:"Lilita One",sans-serif;font-size:48px }
+.catalog-tools { display:flex;justify-content:center;margin:0 0 24px }
+.catalog-search { display:flex;max-width:100%;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:999px;background:transparent;transition:background .25s,border-color .25s,box-shadow .25s }
+.catalog-search.open { border-color:rgba(248,28,156,.25);background:#fff }
+.catalog-search:focus-within { border-color:var(--rosa);box-shadow:0 0 0 4px rgba(248,28,156,.10) }
+.catalog-search-toggle { display:grid;width:42px;height:42px;flex:none;place-items:center;border:0;border-radius:50%;background:var(--rosa);color:#fff;cursor:pointer;box-shadow:var(--sombra-2);transition:transform .2s ease }
+.catalog-search-toggle:hover { transform:scale(1.06) }
+.catalog-search-toggle svg { width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round }
+.catalog-search input { width:0;max-width:calc(100vw - 120px);min-width:0;padding:11px 0;border:0;border-radius:999px;background:transparent;opacity:0;outline:none;visibility:hidden;transition:width .25s,padding .25s,opacity .2s }
+.catalog-search.open input { width:min(350px,calc(100vw - 120px));padding:11px 12px;opacity:1;visibility:visible }
+.product-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px }
+.product-card { display:flex;flex-direction:column;border:1.5px solid rgba(248,28,156,.16);border-radius:16px;background:#fff;padding:14px;box-shadow:var(--sombra-1) }
+.product-card img,.product-placeholder { width:100%;height:180px;object-fit:cover;border-radius:12px;background:var(--rosa-bg);display:grid;place-items:center;font-size:52px }
+.product-card .product-detail-trigger { display:flex;width:100%;flex:1;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;cursor:pointer }
+.product-card .product-detail-trigger:focus-visible { outline:3px solid var(--rosa);outline-offset:3px;border-radius:12px }
+.product-detail-name { font:20px "Lilita One",sans-serif }
+.product-detail-description { min-height:42px;color:var(--tinta-suave);font-size:14px }
+.product-detail-price { color:var(--rosa);font-size:20px }
+.product-detail-stock { margin:0 0 10px;color:var(--tinta-suave) }
+.product-card h3 { font-family:"Lilita One",sans-serif;margin:12px 0 4px }
+.product-card p { min-height:42px;margin:0;color:var(--tinta-suave);font-size:14px }
+.product-card strong { color:var(--rosa);font-size:20px }
+.product-card small { color:var(--tinta-suave);margin:4px 0 10px }
+.product-card button { margin-top:auto;border:0;border-radius:999px;padding:10px;background:linear-gradient(135deg,var(--rosa),var(--rosa-fuerte));color:#fff;font-weight:700;cursor:pointer }
+.product-card button:disabled { opacity:.45;cursor:not-allowed }
+.product-card .product-detail-trigger { margin:0;padding:0;background:transparent;color:inherit;font-weight:inherit }
+.catalog-error { padding:18px;border:1px solid #d88;border-radius:12px;background:#fff0f0;color:#842931;text-align:center }
+.product-dialog-backdrop { position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(43,21,48,.62);backdrop-filter:blur(5px) }
+.product-dialog { position:relative;display:flex;width:min(560px,100%);max-height:90vh;flex-direction:column;align-items:center;gap:12px;overflow:auto;padding:28px;border-radius:24px;background:#fff;text-align:center;box-shadow:var(--sombra-3) }
+.product-dialog-close { position:absolute;top:10px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--rosa-bg);color:var(--tinta);font-size:28px;cursor:pointer }
+.product-dialog-image { max-width:80%;max-height:280px;object-fit:contain }
+.product-dialog h2 { margin:4px 0;font:32px "Lilita One",sans-serif;color:var(--tinta) }
+.product-dialog p { margin:0;color:var(--tinta-suave);line-height:1.6 }
+.product-dialog strong { color:var(--rosa);font-size:26px }
+.product-dialog small { color:var(--tinta-suave) }
+.product-dialog .button { margin-top:4px }
+.product-dialog .button:disabled { opacity:.45;cursor:not-allowed }
+.empty-state { padding:34px;border:2px dashed rgba(248,28,156,.30);border-radius:16px;text-align:center;color:var(--tinta-suave);background:#fff }
+.subcategory-filters { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 24px;max-width:1180px }
+.subcategory-filters button { border:1.5px solid rgba(248,28,156,.28);border-radius:999px;padding:8px 14px;background:#fff;color:var(--tinta);cursor:pointer }
+.subcategory-filters button.active,.subcategory-filters button:hover { border-color:var(--rosa);background:var(--rosa);color:#fff }
+
+.cart-page { min-height:520px }
+.cart-items { display:grid;gap:12px }
+.cart-item { display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:14px;padding:12px;border:1.5px solid rgba(248,28,156,.16);border-radius:16px;background:#fff }
+.cart-item img,.cart-item .product-placeholder { width:90px;height:90px;object-fit:cover;border-radius:12px }
+.cart-item h3 { margin:0;font-family:"Lilita One",sans-serif }
+.cart-item p { margin:4px 0;color:var(--tinta-suave) }
+.quantity-controls { display:flex;align-items:center;gap:8px }
+.quantity-controls button { border:1.5px solid rgba(248,28,156,.30);border-radius:999px;padding:7px 10px;background:var(--rosa-bg);color:var(--tinta);cursor:pointer }
+.quantity-controls button:disabled { opacity:.45;cursor:not-allowed }
+.cart-drawer-layer { position:fixed;inset:0;z-index:1100;visibility:hidden;pointer-events:none;transition:visibility .3s }
+.cart-drawer-layer.open { visibility:visible;pointer-events:auto }
+.cart-drawer-scrim { position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(43,21,48,.48);opacity:0;cursor:pointer;transition:opacity .3s ease }
+.cart-drawer-layer.open .cart-drawer-scrim { opacity:1 }
+.cart-drawer { position:absolute;top:0;right:0;display:flex;width:min(460px,92vw);height:100vh;height:100dvh;flex-direction:column;overflow:hidden;border-left:6px solid var(--rosa);background:#fff;box-shadow:-16px 0 42px rgba(43,21,48,.2);transform:translateX(105%);transition:transform .3s ease }
+.cart-drawer-layer.open .cart-drawer { transform:translateX(0) }
+.cart-drawer-header { display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(248,28,156,.18) }
+.cart-drawer-header h2 { margin:0;color:var(--tinta);font:26px "Lilita One",sans-serif }
+.cart-drawer-close { width:40px;height:40px;border:0;border-radius:50%;background:var(--rosa-bg);color:var(--rosa);font-size:30px;line-height:1;cursor:pointer;transition:transform .2s ease }
+.cart-drawer-items { flex:1;overflow-y:auto;padding:16px }
+.cart-drawer-item { display:grid;grid-template-columns:64px minmax(0,1fr) 32px;align-items:center;gap:12px;margin-bottom:12px;padding:10px;border:1px solid rgba(248,28,156,.16);border-radius:14px;background:#fff;box-shadow:var(--sombra-1) }
+.cart-drawer-item > img,.cart-drawer-item > .product-placeholder { width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--rosa-bg) }
+.cart-drawer-item-info { min-width:0 }
+.cart-drawer-item-info h3 { overflow:hidden;margin:0;color:var(--tinta);font-size:14px;text-overflow:ellipsis;white-space:nowrap }
+.cart-drawer-item-info p { margin:3px 0 6px;color:var(--tinta-suave);font-size:13px }
+.cart-drawer-item .quantity-controls { gap:8px }
+.cart-drawer-item .quantity-controls button { width:28px;height:28px;padding:0;line-height:1 }
+.cart-drawer-item .quantity-controls strong { min-width:16px;text-align:center }
+.cart-drawer-remove { width:30px;height:30px;border:0;background:transparent;color:var(--rosa);font-size:25px;line-height:1;cursor:pointer;transition:transform .2s ease }
+.cart-drawer-remove:hover { transform:scale(1.2) }
+.cart-drawer-footer { padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(248,28,156,.18);background:#fff }
+.cart-drawer-total { display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--tinta) }
+.cart-drawer-total strong { color:var(--rosa);font:24px "Lilita One",sans-serif }
+.cart-drawer-footer .button { width:100% }
+.cart-drawer-empty { display:grid;flex:1;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--tinta-suave) }
+.cart-toast { position:fixed;right:20px;bottom:20px;z-index:1200;display:flex;width:min(340px,calc(100vw - 32px));align-items:center;gap:12px;padding:12px;border:1px solid rgba(248,28,156,.16);border-radius:12px;background:#fff;box-shadow:0 8px 26px rgba(43,21,48,.2);animation:cart-toast-in .3s ease both }
+.cart-toast-icon { display:grid;width:48px;height:48px;flex:none;place-items:center;border-radius:50%;background:var(--rosa-bg);font-size:23px }
+.cart-toast-content { display:grid;min-width:0;gap:2px;color:var(--tinta);font-size:13px }
+.cart-toast-content strong { font-size:14px }
+.cart-toast-content span { overflow:hidden;color:var(--tinta-suave);text-overflow:ellipsis;white-space:nowrap }
+.cart-toast-close { align-self:flex-start;margin-left:auto;border:0;background:transparent;color:var(--tinta-suave);font-size:20px;line-height:1;cursor:pointer;transition:transform .2s ease }
+@keyframes cart-toast-in { from { opacity:0;transform:translateY(20px) } to { opacity:1;transform:translateY(0) } }
+.cart-summary { display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:18px;padding:18px;border-top:1px solid rgba(248,28,156,.18);text-align:right }
+.cart-summary strong { font-family:"Lilita One",sans-serif;font-size:28px }
+.cart-summary .button { grid-column:1/-1 }
+.notice { color:#842931;text-align:center }
+.checkout-page { display:grid;place-items:start center;min-height:520px }
+.checkout-card { width:min(680px,100%);padding:28px;border:1.5px solid rgba(248,28,156,.18);border-radius:26px;background:#fff;box-shadow:var(--sombra-3) }
+.checkout-card h1 { margin:16px 0 8px;font:38px "Lilita One",sans-serif;color:var(--tinta) }
+.checkout-disclaimer { padding:14px;border-left:4px solid var(--rosa);border-radius:10px;background:var(--rosa-bg);color:var(--tinta-suave);line-height:1.65 }
+.checkout-items { margin-top:18px }
+.checkout-item,.checkout-total { display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(248,28,156,.14) }
+.checkout-total { border-bottom:0;font-size:19px }
+.checkout-total strong { font:26px "Lilita One",sans-serif;color:var(--tinta) }
+.checkout-actions { display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px }
+.checkout-success { text-align:center }
+.checkout-success p { margin:8px 0;color:var(--tinta-suave) }
+.checkout-success .button { margin-top:16px }
+.checkout-icon { display:inline-grid;width:54px;height:54px;place-items:center;border-radius:50%;background:var(--rosa-bg);color:var(--rosa);font-size:30px;font-weight:700 }
+
+.information-page { min-height:520px }
+.about-page { padding:0 24px 64px;background:radial-gradient(circle at 90% 0,rgba(255,193,227,.5),transparent 30%),var(--rosa-bg) }
+.about-hero { max-width:1100px;margin:0 auto;padding:54px 0 24px;text-align:center }
+.about-hero h1 { margin:14px 0;font:clamp(38px,6vw,64px)/1.1 "Lilita One",sans-serif;color:var(--tinta) }
+.about-hero h1 em { color:var(--rosa);font-style:normal }
+.about-hero > p { max-width:760px;margin:0 auto;color:var(--tinta-suave);font-size:18px }
+.about-story { max-width:1180px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:38px;margin:20px auto 60px;padding:26px;border:1.5px solid rgba(248,28,156,.16);border-radius:26px;background:rgba(255,255,255,.82);box-shadow:var(--sombra-2) }
+.about-story-copy > p { margin:16px 0;color:var(--tinta-suave);line-height:1.8;text-align:justify }
+.about-story > img { width:100%;max-height:460px;object-fit:cover;border:6px solid #fff;border-radius:22px;box-shadow:var(--sombra-2) }
+.about-chips { display:flex;flex-wrap:wrap;gap:8px }
+.about-chips span { padding:8px 12px;border:1px solid rgba(248,28,156,.22);border-radius:999px;background:var(--rosa-bg);color:var(--rosa);font-size:13px;font-weight:700 }
+.about-values { max-width:1180px;margin:0 auto }
+.about-values-heading { text-align:center;margin-bottom:26px }
+.about-values-heading h2 { margin:12px 0;font:40px "Lilita One",sans-serif }
+.about-values-heading > p { color:var(--tinta-suave);font-size:18px }
+.about-values-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px }
+.about-values-grid article { display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px;border:1.5px solid rgba(248,28,156,.18);border-radius:18px;background:#fff;box-shadow:var(--sombra-1) }
+.about-values-grid img { width:92px;height:92px;object-fit:contain;margin-bottom:8px }
+.about-values-grid h3 { margin:8px 0;font:23px "Lilita One",sans-serif;color:var(--rosa) }
+.about-values-grid p { color:var(--tinta-suave);font-size:14px;line-height:1.7 }
+
+.faq-page { min-height:600px;padding:0 24px 70px;background:var(--rosa-bg) }
+.faq-heading { margin:0 calc(50% - 50vw);padding:46px 24px;background:linear-gradient(135deg,#fff,#ffc1e3);text-align:center }
+.faq-heading h1 { margin:0;font:44px "Lilita One",sans-serif;color:var(--tinta) }
+.faq-content { max-width:980px;margin:28px auto 0 }
+.faq-search { display:block;margin:0 auto 20px;max-width:680px }
+.faq-search input { width:100%;padding:13px 18px;border:2px solid rgba(248,28,156,.25);border-radius:999px;background:#fff;font:inherit;outline:none }
+.faq-search input:focus { border-color:var(--rosa);box-shadow:0 0 0 4px rgba(248,28,156,.1) }
+.faq-categories { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px }
+.faq-categories button { display:flex;min-height:110px;flex-direction:column;justify-content:center;align-items:center;gap:8px;border:2px solid transparent;border-radius:16px;background:#fff;color:var(--tinta-suave);font-weight:700;cursor:pointer;box-shadow:var(--sombra-1);transition:.2s }
+.faq-categories button span { font-size:29px }
+.faq-categories button:hover,.faq-categories button.active { border-color:var(--rosa);color:var(--tinta);box-shadow:var(--sombra-2) }
+.faq-group h2 { margin:14px 0;font:24px "Lilita One",sans-serif;color:var(--rosa) }
+.quote-form { display:grid;gap:14px;max-width:720px;margin:0 auto;padding:24px;border:1.5px solid rgba(248,28,156,.16);border-radius:var(--radio);background:#fff;box-shadow:var(--sombra-1) }
+.quote-form h2 { margin:0;font-family:"Lilita One",sans-serif }
+.quote-form label { display:grid;gap:6px;font-weight:700 }
+.quote-form input,.quote-form textarea,.quote-form select { width:100%;padding:11px 12px;border:2px solid rgba(248,28,156,.22);border-radius:10px;background:var(--rosa-bg);font:inherit;outline:none }
+.quote-form input:focus,.quote-form textarea:focus,.quote-form select:focus { border-color:var(--rosa) }
+.quote-dropdown-field { position:relative;display:grid;gap:6px }
+.quote-dropdown-label { font-weight:700 }
+.quote-dropdown-button { display:flex;width:100%;align-items:center;justify-content:space-between;padding:11px 12px;border:2px solid rgba(248,28,156,.22);border-radius:10px;background:var(--rosa-bg);color:var(--tinta);text-align:left;cursor:pointer }
+.quote-dropdown-button:focus-visible,.quote-dropdown-options button:focus-visible { outline:3px solid var(--rosa);outline-offset:2px }
+.quote-dropdown-chevron { color:var(--rosa);font-size:22px;line-height:1;transition:transform .2s ease }
+.quote-dropdown-chevron.open { transform:rotate(180deg) }
+.quote-dropdown-options { position:absolute;z-index:5;top:calc(100% + 4px);right:0;left:0;display:grid;overflow:hidden;border:1.5px solid rgba(248,28,156,.2);border-radius:12px;background:#fff;box-shadow:var(--sombra-2);animation:dropdown-in .16s ease both }
+.quote-dropdown-options button { padding:12px 14px;border:0;background:#fff;color:var(--tinta);text-align:left;cursor:pointer }
+.quote-dropdown-options button:hover,.quote-dropdown-options button.selected { background:var(--rosa-bg);color:var(--rosa) }
+@keyframes dropdown-in { from { opacity:0;transform:translateY(-5px) } to { opacity:1;transform:translateY(0) } }
+.feature-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px }
+.feature-grid article,.faq-item { border:1.5px solid rgba(248,28,156,.16);border-radius:16px;background:#fff;padding:18px;box-shadow:var(--sombra-1) }
+.feature-grid h3 { color:var(--rosa);font-family:"Lilita One",sans-serif }
+.faq-item { padding:0;margin:10px 0;overflow:hidden }
+.faq-item button { width:100%;display:flex;justify-content:space-between;gap:16px;border:0;background:white;padding:18px;border-radius:16px;color:var(--tinta);font-weight:700;text-align:left;cursor:pointer }
+.faq-item button span { color:var(--rosa);font-size:22px;line-height:1 }
+.faq-item.open { border-color:var(--rosa) }
+.faq-item p { margin:0;padding:0 18px 18px;color:var(--tinta-suave);line-height:1.75 }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0 }
+
+.login-page { min-height:calc(100vh - 74px);display:grid;place-items:center;padding:30px;background:radial-gradient(circle at top,#ffc1e3,transparent 40%),var(--rosa-bg) }
+.login-card { width:min(420px,100%);display:flex;flex-direction:column;padding:32px;border:1.5px solid rgba(248,28,156,.18);border-radius:26px;background:#fff;box-shadow:var(--sombra-3) }
+.login-card > a { color:var(--rosa);text-decoration:none;font-weight:700 }
+.login-card h1 { margin:12px 0 4px;font-family:"Lilita One",sans-serif }
+.login-card p { color:var(--tinta-suave) }
+.login-card label { margin-top:14px;font-weight:700 }
+.login-card input { margin-top:6px;padding:12px;border:2px solid rgba(248,28,156,.25);border-radius:12px;background:var(--rosa-bg);outline:none }
+.login-card input:focus { border-color:var(--rosa);box-shadow:0 0 0 4px rgba(248,28,156,.10) }
+.login-card .button { margin-top:20px }
+.form-error { color:#842931!important }
+
+.admin-shell { display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh;background:var(--rosa-bg) }
+.admin-shell aside { padding:24px 16px;background:linear-gradient(180deg,var(--tinta),#51203f);color:#fff }
+.admin-shell aside h1 { margin:0 0 24px;color:#fff;font-size:20px }
+.admin-shell aside button { width:100%;margin:4px 0;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left;cursor:pointer }
+.admin-shell aside button.active { background:var(--rosa);box-shadow:0 6px 16px rgba(248,28,156,.28) }
+.admin-shell main { min-width:0;padding:28px }
+.admin-top { display:flex;justify-content:space-between;align-items:center }
+.admin-top button { border:1.5px solid rgba(248,28,156,.25);border-radius:999px;padding:9px 12px;background:#fff;cursor:pointer }
+.admin-shell h2 { font-family:"Lilita One",sans-serif }
+.admin-card { margin-top:18px;padding:18px;border:1.5px solid rgba(248,28,156,.16);border-radius:var(--radio);background:#fff;box-shadow:var(--sombra-1) }
+.admin-grid { display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px }
+.admin-grid label { display:grid;gap:5px;font-weight:700;font-size:13px }
+.admin-grid input,.admin-grid select { width:100%;padding:9px;border:2px solid rgba(248,28,156,.22);border-radius:10px;background:var(--rosa-bg);outline:none }
+.admin-grid input:focus,.admin-grid select:focus { border-color:var(--rosa) }
+.admin-grid .primary { align-self:end;height:40px;border:0;border-radius:999px;color:#fff;font-weight:700;cursor:pointer }
+.admin-grid > button:not(.primary) { align-self:end;height:40px;border:1.5px solid rgba(248,28,156,.3);border-radius:999px;background:#fff;color:var(--rosa);font-weight:700;cursor:pointer }
+.table-wrap { overflow-x:auto;margin-top:16px }
+table { width:100%;border-collapse:collapse }
+th,td { padding:10px;border-bottom:1px solid rgba(248,28,156,.12);text-align:left }
+th { color:var(--tinta-suave) }
+td button { border:1.5px solid rgba(248,28,156,.25);border-radius:999px;padding:5px 8px;background:#fff;cursor:pointer }
+.badge { display:inline-block;padding:3px 8px;border-radius:999px;background:#e8eee3;color:#4f6551;font-size:12px }
+.badge.low { background:#f8dfe1;color:#842931 }
+.stock-alert { padding:12px;border-left:5px solid var(--rosa-fuerte);border-radius:10px;background:var(--rosa-bg) }
+.admin-message { color:#842931 }
+
+.site-footer { display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:24px;padding:38px 24px;background:linear-gradient(135deg,var(--tinta),#51203f);color:#fff }
+.site-footer > div:first-child img { width:90px }
+.site-footer h2 { color:#fff;font-family:"Lilita One",sans-serif;margin:8px 0 }
+.site-footer p { margin:3px 0;color:rgba(255,255,255,.75) }
+.footer-links { justify-self:end;display:flex;gap:10px }
+.footer-links a { width:42px;height:42px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.10);color:#fff;text-decoration:none;transition:background .2s,transform .2s }
+.footer-links svg { width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round }
+.footer-links .footer-whatsapp-icon { stroke:#00b341;stroke-width:1.5 }
+.footer-links a:hover { background:var(--rosa);transform:translateY(-2px) }
+.floating-contact { position:fixed;right:12px;bottom:22px;z-index:850;display:flex;flex-direction:column;align-items:center;gap:9px;padding:11px 7px;border:1px solid rgba(248,28,156,.2);border-radius:22px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(43,21,48,.16);transition:padding .2s ease,border-radius .2s ease }
+.floating-contact h2 { margin:0;color:var(--rosa);font:700 11px/1.2 "Poppins",sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap }
+.floating-contact-links { display:flex;flex-direction:column;align-items:center;gap:6px }
+.floating-contact-links a { display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(43,21,48,.08);border-radius:12px;background:var(--rosa-bg);transition:background .2s,transform .2s,border-color .2s }
+.floating-contact-links a:hover { transform:translateY(-2px);border-color:rgba(248,28,156,.3);background:#fff }
+.floating-contact-links svg { width:25px;height:25px;fill:none;stroke:#00a84f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round }
+.floating-contact-links .contact-facebook-icon { stroke:#1877f2;stroke-width:1.5 }
+.floating-contact-toggle { display:grid;width:25px;height:25px;flex:none;place-items:center;border:0;border-radius:50%;background:var(--rosa-bg);color:var(--rosa);font-size:19px;line-height:1;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease }
+.floating-contact-toggle:hover { transform:rotate(90deg);background:var(--rosa);color:#fff }
+.floating-contact:not(.collapsed) .floating-contact-toggle:hover { transform:rotate(90deg) }
+.floating-contact-toggle svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round }
+.floating-contact.collapsed { padding:7px;border-radius:16px }
+
+@media (max-width:900px) {
+  .hero { grid-template-columns:1fr;padding-top:40px }
+  .hero > img { max-height:320px }
+  .category-grid,.product-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .feature-grid { grid-template-columns:1fr }
+  .about-story { grid-template-columns:1fr }
+  .about-values-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .faq-categories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .subcategory-filters { justify-content:flex-start }
+  .admin-shell { grid-template-columns:1fr }
+  .admin-shell aside { display:flex;gap:6px;overflow-x:auto;padding:12px }
+  .admin-shell aside h1 { display:none }
+  .admin-shell aside button { width:auto;white-space:nowrap }
+  .admin-grid { grid-template-columns:repeat(2,minmax(120px,1fr)) }
+}
+@media (max-width:768px) {
+  .floating-contact { display:none }
+}
+@media (max-width:600px) {
+  .site-header { height:68px;padding:8px 10px }
+  .brand { font-size:17px }
+  .brand img { width:38px;height:34px }
+  .hero { padding:38px 16px }
+  .hero h1 { font-size:39px }
+  .category-grid,.product-grid { grid-template-columns:1fr }
+  .cart-item { grid-template-columns:70px 1fr }
+  .cart-item img,.cart-item .product-placeholder { width:70px;height:70px }
+  .cart-drawer { width:min(430px,94vw) }
+  .cart-toast { right:12px;bottom:12px;width:calc(100vw - 24px) }
+  .quantity-controls { grid-column:1/-1 }
+  .checkout-card { padding:20px }
+  .checkout-card h1 { font-size:32px }
+  .checkout-actions { flex-direction:column-reverse }
+  .checkout-actions .button { width:100% }
+  .site-footer { grid-template-columns:1fr;text-align:center }
+  .about-page { padding:0 16px 40px }
+  .about-story { padding:16px }
+  .about-values-grid,.faq-categories { grid-template-columns:1fr }
+  .footer-links { justify-self:center }
+  .floating-contact { right:8px;bottom:12px;gap:7px;padding:9px 5px;border-radius:18px }
+  .floating-contact h2 { font-size:10px }
+  .floating-contact-links { gap:5px }
+  .floating-contact-links a { width:34px;height:34px;border-radius:10px }
+  .floating-contact-links svg { width:23px;height:23px }
+  .admin-shell main { padding:16px }
+  .admin-grid { grid-template-columns:1fr }
+  .admin-top { align-items:flex-start }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-menu,.cart-drawer,.cart-drawer-scrim,.cart-toast,.menu-close,.cart-drawer-close,.cart-drawer-remove,.cart-toast-close,.catalog-search,.catalog-search-toggle,.catalog-search input,.quote-dropdown-chevron,.quote-dropdown-options,.footer-links a,.floating-contact,.floating-contact-links a,.floating-contact-toggle { animation:none;transition:none }
+}

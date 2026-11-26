@@ -1,17 +1,17 @@
 # Backend
 
-API Express separada del frontend. Actualmente no conecta una base de datos:
+API Express con persistencia SQLite. En producción, Express también sirve la compilación de React desde `frontend-react/dist`.
 
-- `GET /api/health` informa el estado del servicio;
-- `GET /api/categories` expone las categorías del catálogo;
-- `GET /api/products` deja preparado el contrato del catálogo;
-- `POST /api/orders` valida la forma mínima de una orden.
-
-Para ejecutar:
+Desde la raíz del proyecto:
 
 ```bash
-npm install
 npm run dev
 ```
 
-El servidor también sirve el contenido de `frontend/` en `http://localhost:3000`.
+Para desarrollo visual, inicia Vite en otra terminal:
+
+```powershell
+npm run frontend
+```
+
+El catálogo inicial se carga desde `backend/data/catalog-seed.json` con `npm run import:catalog`; el importador no lee ni sirve páginas HTML.

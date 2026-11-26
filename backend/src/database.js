@@ -38,6 +38,7 @@ db.exec(`
         category_id INTEGER NOT NULL,
         unit TEXT NOT NULL DEFAULT 'pieza',
         description TEXT,
+        subcategory TEXT NOT NULL DEFAULT '',
         purchase_price REAL NOT NULL CHECK (purchase_price >= 0),
         sale_price REAL NOT NULL CHECK (sale_price >= 0),
         stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
@@ -102,6 +103,11 @@ db.exec(`
         FOREIGN KEY (product_id) REFERENCES products(id)
     );
 `);
+
+const productColumns = db.prepare('PRAGMA table_info(products)').all().map(column => column.name);
+if (!productColumns.includes('subcategory')) {
+    db.exec("ALTER TABLE products ADD COLUMN subcategory TEXT NOT NULL DEFAULT ''");
+}
 
 const categoryCount = db.prepare('SELECT COUNT(*) AS count FROM categories').get().count;
 if (categoryCount === 0) {

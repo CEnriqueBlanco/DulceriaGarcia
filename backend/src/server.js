@@ -9,7 +9,7 @@ import db from './database.js';
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 const jwtSecret = process.env.JWT_SECRET || 'dulceria-garcia-development-secret';
-const frontendPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
+const frontendPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend-react/dist');
 
 app.use(cors());
 app.use(express.json());
@@ -172,11 +172,12 @@ app.post('/api/products', requireAuth, requireAdmin, (request, response) => {
     }
     try {
         const result = db.prepare(`
-            INSERT INTO products (code, name, category_id, unit, description, purchase_price, sale_price, stock, minimum_stock, image)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO products (code, name, category_id, unit, description, subcategory, purchase_price, sale_price, stock, minimum_stock, image)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `).run(
             String(body.code).trim(), String(body.name).trim(), Number(body.category_id),
             String(body.unit || 'pieza').trim(), String(body.description || '').trim(),
+            String(body.subcategory || '').trim(),
             purchasePrice, salePrice, stock, minimumStock, body.image || null
         );
         response.status(201).json(db.prepare(`
@@ -207,13 +208,14 @@ app.put('/api/products/:id', requireAuth, requireAdmin, (request, response) => {
     }
     try {
         db.prepare(`
-            UPDATE products SET code=?, name=?, category_id=?, unit=?, description=?, purchase_price=?,
+            UPDATE products SET code=?, name=?, category_id=?, unit=?, description=?, subcategory=?, purchase_price=?,
                 sale_price=?, stock=?, minimum_stock=?, image=?, active=?, updated_at=CURRENT_TIMESTAMP
             WHERE id=?
         `).run(
             String(body.code ?? existing.code).trim(), String(body.name ?? existing.name).trim(),
             Number(body.category_id ?? existing.category_id), String(body.unit ?? existing.unit).trim(),
-            String(body.description ?? existing.description ?? '').trim(), purchasePrice, salePrice,
+            String(body.description ?? existing.description ?? '').trim(),
+            String(body.subcategory ?? existing.subcategory ?? '').trim(), purchasePrice, salePrice,
             stock, minimumStock, body.image ?? existing.image,
             body.active === undefined ? existing.active : (body.active ? 1 : 0), id
         );
@@ -437,14 +439,20 @@ app.post('/api/orders', (request, response) => {
         const transaction = db.transaction(() => {
             let total = 0;
             const normalized = [];
+            const requestedQuantities = new Map();
             for (const item of items) {
+                const productId = Number(item.product_id);
                 const quantity = Number(item.quantity);
-                const product = item.product_id
-                    ? db.prepare('SELECT * FROM products WHERE id=? AND active=1').get(Number(item.product_id))
-                    : null;
-                if (!product || !Number.isInteger(quantity) || quantity <= 0) {
+                if (!Number.isInteger(productId) || productId <= 0
+                    || !Number.isInteger(quantity) || quantity <= 0) {
                     throw new Error('INVALID_ITEM');
                 }
+                requestedQuantities.set(productId, (requestedQuantities.get(productId) || 0) + quantity);
+            }
+
+            for (const [productId, quantity] of requestedQuantities) {
+                const product = db.prepare('SELECT * FROM products WHERE id=? AND active=1').get(productId);
+                if (!product) throw new Error('INVALID_ITEM');
                 if (product.stock < quantity) throw new Error('INSUFFICIENT_STOCK');
                 total += product.sale_price * quantity;
                 normalized.push({ product, quantity });
@@ -473,6 +481,16 @@ app.post('/api/orders', (request, response) => {
 });
 
 app.use(express.static(frontendPath));
+
+app.use((request, response, next) => {
+    if (request.method === 'GET' && request.accepts('html')) {
+        response.sendFile(path.join(frontendPath, 'index.html'), error => {
+            if (error) next(error);
+        });
+        return;
+    }
+    next();
+});
 
 app.use((error, _request, response, _next) => {
     console.error(error);

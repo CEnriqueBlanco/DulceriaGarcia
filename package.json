@@ -5,7 +5,12 @@
   "description": "Tienda Dulcería García separada en frontend y backend",
   "scripts": {
     "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend-react install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "frontend": "npm --prefix frontend-react run dev",
+    "build": "npm --prefix frontend-react run build",
+    "import:catalog": "node backend/scripts/import-catalog.js",
     "dev": "npm --prefix backend run dev",
-    "start": "npm --prefix backend start"
+    "start": "npm run build && npm --prefix backend start"
   }
 }

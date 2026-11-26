@@ -1,0 +1,1457 @@
+[
+  {
+    "slug": "botanas",
+    "products": [
+      {
+        "code": "LEG-BOT-0001",
+        "name": "El Chilerito",
+        "description": "355 ml",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Chilerito.jpg",
+        "salePrice": 25
+      },
+      {
+        "code": "LEG-BOT-0002",
+        "name": "Salsa Porfis",
+        "description": "355 ml",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/porfis355.png",
+        "salePrice": 23
+      },
+      {
+        "code": "LEG-BOT-0003",
+        "name": "Sabrozita",
+        "description": "500g",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/sabozita500.png",
+        "salePrice": 18
+      },
+      {
+        "code": "LEG-BOT-0004",
+        "name": "Don Vasco",
+        "description": "500g",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Donvasco500.webp",
+        "salePrice": 18
+      },
+      {
+        "code": "LEG-BOT-0005",
+        "name": "Sabrozita",
+        "description": "1kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/sabrozita1.png",
+        "salePrice": 28
+      },
+      {
+        "code": "LEG-BOT-0006",
+        "name": "Don Vasco",
+        "description": "1kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Donvasco1Kg.webp",
+        "salePrice": 28
+      },
+      {
+        "code": "LEG-BOT-0007",
+        "name": "Yahualica",
+        "description": "1kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Yahualica.webp",
+        "salePrice": 33
+      },
+      {
+        "code": "LEG-BOT-0008",
+        "name": "Valentina",
+        "description": "1Kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Valentina.webp",
+        "salePrice": 33
+      },
+      {
+        "code": "LEG-BOT-0009",
+        "name": "Don Vasco",
+        "description": "1.5Kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Donvasco1_5.jpg",
+        "salePrice": 36
+      },
+      {
+        "code": "LEG-BOT-0010",
+        "name": "Sabrozita",
+        "description": "1.5Kg",
+        "subcategory": "Salsa",
+        "image": "img/Botana/Salsa/Sabrozita1_5.webp",
+        "salePrice": 36
+      },
+      {
+        "code": "LEG-BOT-0011",
+        "name": "Balón",
+        "description": "450gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/BalonA.png",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0012",
+        "name": "Chipotle",
+        "description": "450gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/Chipotle.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0013",
+        "name": "Chelimón",
+        "description": "450gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/Chelimon.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0014",
+        "name": "Queso cheddar",
+        "description": "450gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/cheddar.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0015",
+        "name": "Doble queso",
+        "description": "450gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/Doblequeso.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0016",
+        "name": "Troncheese Fuego Rojo",
+        "description": "750gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/troncheseeFuego.jpeg",
+        "salePrice": 79
+      },
+      {
+        "code": "LEG-BOT-0017",
+        "name": "Troncheese Cheddar",
+        "description": "750gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/troncheeseCheddar.png",
+        "salePrice": 79
+      },
+      {
+        "code": "LEG-BOT-0018",
+        "name": "Troncheese Fuego Azul",
+        "description": "750gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/troncheseFuegoAzul.jpeg",
+        "salePrice": 79
+      },
+      {
+        "code": "LEG-BOT-0019",
+        "name": "Chetto Delgado de Queso",
+        "description": "500gr",
+        "subcategory": "Otros",
+        "image": "img/Botana/Botana/",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0020",
+        "name": "Chetto Delgado rojo",
+        "description": "500gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/cheetosdelgadosrojos.jpeg",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0021",
+        "name": "Chetto Bola Chile",
+        "description": "500gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/Bolita.jpeg",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0022",
+        "name": "Chetto Garra",
+        "description": "500gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/garra.jpeg",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0023",
+        "name": "Chetto Grueso de queso",
+        "description": "500gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/chetoGruesoQueso.jpeg",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0024",
+        "name": "Chetto Colores",
+        "description": "500gr",
+        "subcategory": "Cheetos",
+        "image": "img/Botana/Botana/colores.png",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0025",
+        "name": "Fritura Rin Grande",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/RIN.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-BOT-0026",
+        "name": "Fritura Trenza Chile",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/trenza.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-BOT-0027",
+        "name": "Fritura Tuerca",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/Tuerca.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-BOT-0028",
+        "name": "Fritura Palito",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/Palitos.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-BOT-0029",
+        "name": "Fritura Tubo",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/Tubos.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-BOT-0030",
+        "name": "Palomitas sin Queso",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/PalomitasSinqueso.jpeg",
+        "salePrice": 33
+      },
+      {
+        "code": "LEG-BOT-0031",
+        "name": "Palomitas con Queso",
+        "description": "450gr",
+        "subcategory": "Frituras",
+        "image": "img/Botana/Botana/PalomitasQueso.jpeg",
+        "salePrice": 42
+      },
+      {
+        "code": "LEG-BOT-0032",
+        "name": "Papa Natural",
+        "description": "500gr",
+        "subcategory": "Papas",
+        "image": "img/Botana/Botana/papas.jpeg",
+        "salePrice": 95
+      },
+      {
+        "code": "LEG-BOT-0033",
+        "name": "Papa Natural",
+        "description": "1Kg",
+        "subcategory": "Papas",
+        "image": "img/Botana/Botana/papas.jpeg",
+        "salePrice": 176
+      },
+      {
+        "code": "LEG-BOT-0034",
+        "name": "Duro Blanco",
+        "description": "10 Piezas",
+        "subcategory": "Duros",
+        "image": "img/Botana/Botana/DuroBlanco.png",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-BOT-0035",
+        "name": "Duros Rojos",
+        "description": "40 Piezas",
+        "subcategory": "Otros",
+        "image": "img/Botana/Botana/",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-BOT-0036",
+        "name": "Cacahuates de Queso",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/Cacahuatesqueso.png",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0037",
+        "name": "Cacahuates Hot Nuts",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateHotNuts.webp",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0038",
+        "name": "Cacahuates Habanero",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateHabanero.jpeg",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0039",
+        "name": "Cacahuates Salados",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateSalado.webp",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0040",
+        "name": "Cacahuates Toreados",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateToreado.webp",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0041",
+        "name": "Cacahuates con chile",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateChile.png",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0042",
+        "name": "Cacahuates Japones",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateJapones.webp",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0043",
+        "name": "Cacahuates Surtido",
+        "description": "1Kg",
+        "subcategory": "Cacahuates",
+        "image": "img/Botana/Cacahuate/CacahuateSurtido.jpeg",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0044",
+        "name": "Garbanzo",
+        "description": "1Kg",
+        "subcategory": "Legumbres",
+        "image": "img/Botana/Cacahuate/Garbanzos.jpg",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0045",
+        "name": "Chicharo",
+        "description": "1Kg",
+        "subcategory": "Legumbres",
+        "image": "img/Botana/Cacahuate/Chicharos.jpg",
+        "salePrice": 78
+      },
+      {
+        "code": "LEG-BOT-0046",
+        "name": "Haba",
+        "description": "1Kg",
+        "subcategory": "Legumbres",
+        "image": "img/Botana/Cacahuate/Haba.jpg",
+        "salePrice": 110
+      }
+    ]
+  },
+  {
+    "slug": "desechables",
+    "products": [
+      {
+        "code": "LEG-DES-0001",
+        "name": "Vaso Unicel 4J6R",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/4J6R.webp",
+        "salePrice": 16
+      },
+      {
+        "code": "LEG-DES-0002",
+        "name": "Vaso Unicel 4J4R",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/4J4R.webp",
+        "salePrice": 16
+      },
+      {
+        "code": "LEG-DES-0003",
+        "name": "Vaso Unicel 6J6",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/6J6.png",
+        "salePrice": 16
+      },
+      {
+        "code": "LEG-DES-0004",
+        "name": "Vaso Unicel 8JY8",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/8JY8.jpg",
+        "salePrice": 16
+      },
+      {
+        "code": "LEG-DES-0005",
+        "name": "Vaso Unicel 10J10Y",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/10J10Y.jpg",
+        "salePrice": 20
+      },
+      {
+        "code": "LEG-DES-0006",
+        "name": "Vaso Unicel 12J12",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/12J12.webp",
+        "salePrice": 21
+      },
+      {
+        "code": "LEG-DES-0007",
+        "name": "Vaso Unicel 14J162",
+        "description": "20 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/14J16.jpg",
+        "salePrice": 22
+      },
+      {
+        "code": "LEG-DES-0008",
+        "name": "Vaso Unicel 16J165R",
+        "description": "20 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/16J16R.jpg",
+        "salePrice": 26
+      },
+      {
+        "code": "LEG-DES-0009",
+        "name": "Vaso Unicel 16J16",
+        "description": "15 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/16J16R.jpg",
+        "salePrice": 36
+      },
+      {
+        "code": "LEG-DES-0010",
+        "name": "Vaso Unicel 20J16R",
+        "description": "20 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/20J162.webp",
+        "salePrice": 31
+      },
+      {
+        "code": "LEG-DES-0011",
+        "name": "Vaso Unicel 32J32",
+        "description": "20 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/VasoUnicel/32J32.jpg",
+        "salePrice": 35
+      },
+      {
+        "code": "LEG-DES-0012",
+        "name": "Plato Unicel PH4",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/PH4.webp",
+        "salePrice": 17
+      },
+      {
+        "code": "LEG-DES-0013",
+        "name": "Plato Unicel PH6",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/PH6.webp",
+        "salePrice": 19
+      },
+      {
+        "code": "LEG-DES-0014",
+        "name": "Plato Unicel PH8",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/PH8.jpg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-DES-0015",
+        "name": "Plato Unicel 006",
+        "description": "25 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/006.webp",
+        "salePrice": 19
+      },
+      {
+        "code": "LEG-DES-0016",
+        "name": "Charola Unicel 066",
+        "description": "50 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/066.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-DES-0017",
+        "name": "Charola Unicel 855",
+        "description": "50 Piezas",
+        "subcategory": "Unicel",
+        "image": "img/Desechable/PlatoUnicel/855.jpg",
+        "salePrice": 39
+      },
+      {
+        "code": "LEG-DES-0018",
+        "name": "Vaso Plastico 4A",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/4A.png",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0019",
+        "name": "Vaso Plastico 4CH",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/4CH.webp",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0020",
+        "name": "Vaso Plastico 6oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/6oz.jpg",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0021",
+        "name": "Vaso Plastico 7oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/7oz.webp",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0022",
+        "name": "Vaso Plastico 8oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/8oz.webp",
+        "salePrice": 39
+      },
+      {
+        "code": "LEG-DES-0023",
+        "name": "Vaso Plastico 10oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/10oz.jpg",
+        "salePrice": 43
+      },
+      {
+        "code": "LEG-DES-0024",
+        "name": "Vaso Plastico 12oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/12oz.webp",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-DES-0025",
+        "name": "Vaso Plastico 14oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/14oz.webp",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-DES-0026",
+        "name": "Vaso Plastico 16 LARGO",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/16LARGO.webp",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0027",
+        "name": "Vaso Plastico 16oz",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/16oz.jpg",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DES-0028",
+        "name": "Vaso 1/4L",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/1_4.png",
+        "salePrice": 43
+      },
+      {
+        "code": "LEG-DES-0029",
+        "name": "Vaso 1/2L",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/1_2L.jpg",
+        "salePrice": 54
+      },
+      {
+        "code": "LEG-DES-0030",
+        "name": "Vaso 1L",
+        "description": "50 Piezas",
+        "subcategory": "Plastico",
+        "image": "img/Desechable/VasoPlastico/1L.webp",
+        "salePrice": 73
+      },
+      {
+        "code": "LEG-DES-0031",
+        "name": "Cuchara Pastelera",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/CucharaPastelera.jpg",
+        "salePrice": 12
+      },
+      {
+        "code": "LEG-DES-0032",
+        "name": "Cuchara Pozolera",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/CucharaPozolera.webp",
+        "salePrice": 15
+      },
+      {
+        "code": "LEG-DES-0033",
+        "name": "Cuchara Suelta",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/Suelta.jpeg",
+        "salePrice": 10
+      },
+      {
+        "code": "LEG-DES-0034",
+        "name": "Tenedor Pastelero",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/TenedorPastelero.jpeg",
+        "salePrice": 12
+      },
+      {
+        "code": "LEG-DES-0035",
+        "name": "Tenedor Grande",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/TenedorGarnde.png",
+        "salePrice": 15
+      },
+      {
+        "code": "LEG-DES-0036",
+        "name": "Tenedor Suelto",
+        "description": "",
+        "subcategory": "Cubiertos",
+        "image": "img/Desechable/Cucharas/TenedorSuelto.jpeg",
+        "salePrice": 10
+      }
+    ]
+  },
+  {
+    "slug": "dulces",
+    "products": [
+      {
+        "code": "LEG-DUL-0001",
+        "name": "Bianchi Chocolate Original",
+        "description": "10 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/BinchiOriginal.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0002",
+        "name": "Bianchi Chocolate Toque de Menta",
+        "description": "10 piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/BianchiToqueMenta.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0003",
+        "name": "Bianchi Chocolate Corazón",
+        "description": "10 piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/BianchiCorazon.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0004",
+        "name": "Winky Gigante",
+        "description": "10 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/WinkyGrande.jpeg",
+        "salePrice": 90
+      },
+      {
+        "code": "LEG-DUL-0005",
+        "name": "Winky Original",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/winkyOriginal.jpg",
+        "salePrice": 51
+      },
+      {
+        "code": "LEG-DUL-0006",
+        "name": "MiniWinky",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MiniWinky.jpeg",
+        "salePrice": 55
+      },
+      {
+        "code": "LEG-DUL-0007",
+        "name": "Nugs Recreo",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/NugsRecreo.jpeg",
+        "salePrice": 64
+      },
+      {
+        "code": "LEG-DUL-0008",
+        "name": "Nugs Original",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/NugsOriginal.jpeg",
+        "salePrice": 52
+      },
+      {
+        "code": "LEG-DUL-0009",
+        "name": "MiniNugs",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MiniNugs.jpeg",
+        "salePrice": 55
+      },
+      {
+        "code": "LEG-DUL-0010",
+        "name": "Nugs Crujiente",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/NugsCrujiente.webp",
+        "salePrice": 55
+      },
+      {
+        "code": "LEG-DUL-0011",
+        "name": "CocoNugs",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/coconugs.jpeg",
+        "salePrice": 51
+      },
+      {
+        "code": "LEG-DUL-0012",
+        "name": "Mini CocoNugs",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MIniCoconugs.jpeg",
+        "salePrice": 55
+      },
+      {
+        "code": "LEG-DUL-0013",
+        "name": "Ranita Croa",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/RanitaCroa.jpeg",
+        "salePrice": 60
+      },
+      {
+        "code": "LEG-DUL-0014",
+        "name": "Chocolate con Leche",
+        "description": "16 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/ChocolateLeche.png",
+        "salePrice": 92
+      },
+      {
+        "code": "LEG-DUL-0015",
+        "name": "Chocolate Premium",
+        "description": "16 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/ChocolatePremium.jpeg",
+        "salePrice": 100
+      },
+      {
+        "code": "LEG-DUL-0016",
+        "name": "Malvabon",
+        "description": "12 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Malvabon.jpeg",
+        "salePrice": 46
+      },
+      {
+        "code": "LEG-DUL-0017",
+        "name": "ConfyChocky",
+        "description": "25 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Confichocky.jpeg",
+        "salePrice": 75
+      },
+      {
+        "code": "LEG-DUL-0018",
+        "name": "Choco Tinis.",
+        "description": "25 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/ChocoTinis.jpeg",
+        "salePrice": 68
+      },
+      {
+        "code": "LEG-DUL-0019",
+        "name": "Bocadin",
+        "description": "50 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Bocadin.jpeg",
+        "salePrice": 76
+      },
+      {
+        "code": "LEG-DUL-0020",
+        "name": "Mini Mamut",
+        "description": "28 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MiniMamut.jpeg",
+        "salePrice": 50
+      },
+      {
+        "code": "LEG-DUL-0021",
+        "name": "Nucita",
+        "description": "16 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Nucita.jpeg",
+        "salePrice": 34
+      },
+      {
+        "code": "LEG-DUL-0022",
+        "name": "Nucita Barrita",
+        "description": "16 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/NucitaBarrra.jpeg",
+        "salePrice": 46
+      },
+      {
+        "code": "LEG-DUL-0023",
+        "name": "Moneda de Chocolate",
+        "description": "48 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MonedaChocolate.webp",
+        "salePrice": 74
+      },
+      {
+        "code": "LEG-DUL-0024",
+        "name": "Duvalin",
+        "description": "18 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Duvalin.jpeg",
+        "salePrice": 35
+      },
+      {
+        "code": "LEG-DUL-0025",
+        "name": "Cremino Bicolor",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/CreminoBicolor.jpeg",
+        "salePrice": 75
+      },
+      {
+        "code": "LEG-DUL-0026",
+        "name": "Cremino Bicolor Blanco",
+        "description": "24 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/CreminoBicolorBlanco.jpg",
+        "salePrice": 75
+      },
+      {
+        "code": "LEG-DUL-0027",
+        "name": "Mini Cremino",
+        "description": "20 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MiniCremino.png",
+        "salePrice": 37
+      },
+      {
+        "code": "LEG-DUL-0028",
+        "name": "Mini Carlos V",
+        "description": "20 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MIniCarlosV.jpeg",
+        "salePrice": 50
+      },
+      {
+        "code": "LEG-DUL-0029",
+        "name": "Nikolo",
+        "description": "30 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/Nikolo.jpeg",
+        "salePrice": 83
+      },
+      {
+        "code": "LEG-DUL-0030",
+        "name": "Mini Nikolo",
+        "description": "20 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MiniNikolo.png",
+        "salePrice": 36
+      },
+      {
+        "code": "LEG-DUL-0031",
+        "name": "Mini Crunch",
+        "description": "20 Piezas",
+        "subcategory": "Chocolates",
+        "image": "img/ImgDulces/Chocolates/MIniCrunch.jpeg",
+        "salePrice": 48
+      },
+      {
+        "code": "LEG-DUL-0032",
+        "name": "Pulparindo",
+        "description": "20 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/Pulparindo.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0033",
+        "name": "MiniPulparindo",
+        "description": "24 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/MiniPulparindo.png",
+        "salePrice": 40
+      },
+      {
+        "code": "LEG-DUL-0034",
+        "name": "Pulparindo Gigante",
+        "description": "16 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/PulparindoGigante.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0035",
+        "name": "Gomi King Mango",
+        "description": "24 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/GomiKingMango.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-DUL-0036",
+        "name": "Fire Kids Sandía",
+        "description": "24 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/FireKidsSandía.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-DUL-0037",
+        "name": "Mega Huevon/h3> 30 Piezas",
+        "description": "",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/MegaHuevon.jpeg",
+        "salePrice": 47
+      },
+      {
+        "code": "LEG-DUL-0038",
+        "name": "Piko Ollita Mediana",
+        "description": "50 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/PikoOllitaMediana.jpg",
+        "salePrice": 26
+      },
+      {
+        "code": "LEG-DUL-0039",
+        "name": "Piko Ollita Chica",
+        "description": "50 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/PikoOllitasChica.jpg",
+        "salePrice": 20
+      },
+      {
+        "code": "LEG-DUL-0040",
+        "name": "Poko Ollita Grande",
+        "description": "36 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/PikoOllitaGrande.jpeg",
+        "salePrice": 34
+      },
+      {
+        "code": "LEG-DUL-0041",
+        "name": "Vaso Karla Chico",
+        "description": "24 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/VasoKarlaChico.jpg",
+        "salePrice": 104
+      },
+      {
+        "code": "LEG-DUL-0042",
+        "name": "Tama-Roca Paleta",
+        "description": "12 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/TamaRocaPaleta.jpeg",
+        "salePrice": 93
+      },
+      {
+        "code": "LEG-DUL-0043",
+        "name": "Tamborcitos",
+        "description": "30 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/Tamborcitos.jpeg",
+        "salePrice": 23
+      },
+      {
+        "code": "LEG-DUL-0044",
+        "name": "Tronquitos",
+        "description": "10 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/Tronquitos.jpeg",
+        "salePrice": 41
+      },
+      {
+        "code": "LEG-DUL-0045",
+        "name": "MiniPelon",
+        "description": "18 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/MiniPelon.jpeg",
+        "salePrice": 56
+      },
+      {
+        "code": "LEG-DUL-0046",
+        "name": "Dragonzitos",
+        "description": "100 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/Dragonzitos.jpeg",
+        "salePrice": 30
+      },
+      {
+        "code": "LEG-DUL-0047",
+        "name": "Talismanes Colores",
+        "description": "20 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/TalismanColores.webp",
+        "salePrice": 17
+      },
+      {
+        "code": "LEG-DUL-0048",
+        "name": "Talismanes Rojos",
+        "description": "20 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/TalismanRojo.webp",
+        "salePrice": 17
+      },
+      {
+        "code": "LEG-DUL-0049",
+        "name": "Rellerindos",
+        "description": "65 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/Rellerindos.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0050",
+        "name": "Zumba Goma",
+        "description": "20 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/ZumbaGoma.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0051",
+        "name": "Lucas Panzón",
+        "description": "10 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/LucasPanzon.webp",
+        "salePrice": 85
+      },
+      {
+        "code": "LEG-DUL-0052",
+        "name": "Lucas Muecas",
+        "description": "10 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/LucasMuecas.webp",
+        "salePrice": 82
+      },
+      {
+        "code": "LEG-DUL-0053",
+        "name": "Lucas Gusano",
+        "description": "10 Piezas",
+        "subcategory": "Tamarindo",
+        "image": "img/ImgDulces/Tamarindo/LucasGusano.jpeg",
+        "salePrice": 80
+      },
+      {
+        "code": "LEG-DUL-0054",
+        "name": "Paleta Cereza",
+        "description": "50 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/Cereza.jpeg",
+        "salePrice": 95
+      },
+      {
+        "code": "LEG-DUL-0055",
+        "name": "Mini Paleta Cereza",
+        "description": "50 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/MiniCereza.jpeg",
+        "salePrice": 65
+      },
+      {
+        "code": "LEG-DUL-0056",
+        "name": "Mini Paletas Frutita",
+        "description": "100 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/MiniPaletasFrutita.jpg",
+        "salePrice": 52
+      },
+      {
+        "code": "LEG-DUL-0057",
+        "name": "Tutsi Pop",
+        "description": "24 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/TutsiPop1.jpeg",
+        "salePrice": 95
+      },
+      {
+        "code": "LEG-DUL-0058",
+        "name": "Escobon Blue",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/EscobonBlue.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0059",
+        "name": "Paleamor",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/Paleamor.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0060",
+        "name": "Mara Piña",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/MaraPiña.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0061",
+        "name": "Mara Sandia",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/MaraSandia.webp",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0062",
+        "name": "Molonkitos",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/Molonkitos.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0063",
+        "name": "Vero Mix Chile",
+        "description": "20 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/VeroMixChile.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0064",
+        "name": "Vero Mix Dulce",
+        "description": "20 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/VeroMixDulce.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0065",
+        "name": "Mara Mango",
+        "description": "40 Piezas",
+        "subcategory": "Paletas",
+        "image": "img/ImgDulces/Paletas/MaraMango.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0066",
+        "name": "Ricos Besos",
+        "description": "100 Piezas",
+        "subcategory": "Dulces Café",
+        "image": "img/ImgDulces/DulcesCafe/RicosBesos.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0067",
+        "name": "Natilla",
+        "description": "100 Piezas",
+        "subcategory": "Dulces Café",
+        "image": "img/ImgDulces/DulcesCafe/Natilla.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0068",
+        "name": "Damy",
+        "description": "100 Piezas",
+        "subcategory": "Dulces Café",
+        "image": "img/ImgDulces/DulcesCafe/Damy.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0069",
+        "name": "Tomy",
+        "description": "100 Piezas",
+        "subcategory": "Dulces Café",
+        "image": "img/ImgDulces/DulcesCafe/Tomy.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0070",
+        "name": "Cachitos",
+        "description": "100 Piezas",
+        "subcategory": "Dulces Café",
+        "image": "img/ImgDulces/DulcesCafe/Cachitos.jpeg",
+        "salePrice": 67
+      },
+      {
+        "code": "LEG-DUL-0071",
+        "name": "Bubbaloo",
+        "description": "47 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/Bubbaloo.jpeg",
+        "salePrice": 47
+      },
+      {
+        "code": "LEG-DUL-0072",
+        "name": "Posh",
+        "description": "40 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/Poosh.jpeg",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DUL-0073",
+        "name": "Orbit",
+        "description": "40 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/Orbit.jpeg",
+        "salePrice": 96
+      },
+      {
+        "code": "LEG-DUL-0074",
+        "name": "Canels",
+        "description": "60 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/Canels.jpg",
+        "salePrice": 51
+      },
+      {
+        "code": "LEG-DUL-0075",
+        "name": "Chicles de la Rosa",
+        "description": "60 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/DeLaRosa.jpeg",
+        "salePrice": 43
+      },
+      {
+        "code": "LEG-DUL-0076",
+        "name": "MiniBu",
+        "description": "100 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/MiniBu.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0077",
+        "name": "Mini Bubli",
+        "description": "100 Piezas",
+        "subcategory": "Chicles",
+        "image": "img/ImgDulces/Chicles/MiniBubli.jpeg",
+        "salePrice": 45
+      },
+      {
+        "code": "LEG-DUL-0078",
+        "name": "Goma Morita",
+        "description": "120kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Morita.webp",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0079",
+        "name": "Goma Morita Surtida",
+        "description": "120kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/MoritaSurtida.jpeg",
+        "salePrice": 44
+      },
+      {
+        "code": "LEG-DUL-0080",
+        "name": "Goma Tiburon",
+        "description": "95kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Tiburones.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0081",
+        "name": "Gomas Lombrices",
+        "description": "92kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Lombrices.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0082",
+        "name": "Gomas Ositos",
+        "description": "92kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Ositos.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0083",
+        "name": "Gomas Frutita",
+        "description": "84kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Frutitas.jpg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0084",
+        "name": "Gomas Pinguinos",
+        "description": "115kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Pinguinos.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0085",
+        "name": "Gomas Dientes",
+        "description": "115kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/Dientes.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0086",
+        "name": "Mango c/ Chile",
+        "description": "80kg",
+        "subcategory": "Gomas",
+        "image": "img/ImgDulces/Gomas/MangoChile.jpeg",
+        "salePrice": 0
+      },
+      {
+        "code": "LEG-DUL-0087",
+        "name": "Mini Gelatina",
+        "description": "40 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/MasDulces/MiniGelatinas.jpeg",
+        "salePrice": 33
+      },
+      {
+        "code": "LEG-DUL-0088",
+        "name": "Cachetada",
+        "description": "20 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/MasDulces/Cachetadas.jpeg",
+        "salePrice": 17
+      },
+      {
+        "code": "LEG-DUL-0089",
+        "name": "Muela Mediana",
+        "description": "50 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/MasDulces/Muelas.jpeg",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DUL-0090",
+        "name": "Muela Grande",
+        "description": "50 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/MasDulces/Muelas.jpeg",
+        "salePrice": 32
+      },
+      {
+        "code": "LEG-DUL-0091",
+        "name": "Picafresa",
+        "description": "100 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/MasDulces/Picafresa.jpeg",
+        "salePrice": 79
+      },
+      {
+        "code": "LEG-DUL-0092",
+        "name": "Bombon Chico",
+        "description": "",
+        "subcategory": "Bombones",
+        "image": "img/ImgDulces/Bombones/BombonMini.png",
+        "salePrice": 39
+      },
+      {
+        "code": "LEG-DUL-0093",
+        "name": "Bombon Mediano",
+        "description": "80 Piezas",
+        "subcategory": "Bombones",
+        "image": "img/ImgDulces/Bombones/BombonMediano.webp",
+        "salePrice": 39
+      },
+      {
+        "code": "LEG-DUL-0094",
+        "name": "Bombon Grande",
+        "description": "45 Piezas",
+        "subcategory": "Bombones",
+        "image": "img/ImgDulces/Bombones/BombonGrande.webp",
+        "salePrice": 39
+      },
+      {
+        "code": "LEG-DUL-0095",
+        "name": "Bombon Gigante",
+        "description": "30 Piezas",
+        "subcategory": "Bombones",
+        "image": "img/ImgDulces/Bombones/BombonGigante.jpeg",
+        "salePrice": 82
+      },
+      {
+        "code": "LEG-DUL-0096",
+        "name": "Bombon Mini",
+        "description": "50 Piezas",
+        "subcategory": "Bombones",
+        "image": "img/ImgDulces/Bombones/MiniBombon.webp",
+        "salePrice": 100
+      },
+      {
+        "code": "LEG-DUL-0097",
+        "name": "Oblea Recorte Chica",
+        "description": "20 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/Bombones/ObleaChico.jpeg",
+        "salePrice": 19
+      },
+      {
+        "code": "LEG-DUL-0098",
+        "name": "Oblea Recorte Grande",
+        "description": "20 Piezas",
+        "subcategory": "Y más",
+        "image": "img/ImgDulces/Bombones/ObleaGrande.webp",
+        "salePrice": 24
+      }
+    ]
+  }
+]

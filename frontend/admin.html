@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración | Dulcería García</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/modern.css">
+    <style>
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:"Poppins",sans-serif; background:var(--rosa-bg); color:var(--tinta); }
+        .shell { display:grid; grid-template-columns:220px 1fr; min-height:100vh; }
+        aside { background:linear-gradient(180deg,var(--tinta) 0%,#51203f 100%); color:white; padding:24px 16px; }
+        aside h1 { font-size:20px; margin:0 0 24px; color:white; }
+        aside button { display:block; width:100%; margin:4px 0; padding:11px 12px; border:0; border-radius:12px; background:transparent; color:white; text-align:left; cursor:pointer; font-family:"Poppins",sans-serif; }
+        aside button.active { background:var(--rosa); box-shadow:0 6px 16px rgba(248,28,156,.28); }
+        aside button:hover { background:rgba(248,28,156,.35); }
+        main { padding:28px; min-width:0; }
+        .top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+        .top button { border:1.5px solid rgba(248,28,156,.25); border-radius:999px; padding:9px 12px; background:white; color:var(--tinta); cursor:pointer; }
+        h1,h2,h3,h4 { font-family:"Lilita One",sans-serif; }
+        h2 { color:var(--tinta); }
+        .panel { display:none; }
+        .panel.active { display:block; }
+        .card { background:white; border:1.5px solid rgba(248,28,156,.16); border-radius:var(--radio); padding:18px; margin-top:18px; box-shadow:var(--sombra-1); }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:10px; border-bottom:1px solid rgba(248,28,156,.12); text-align:left; }
+        th { color:var(--tinta-suave); }
+        form.grid { display:grid; grid-template-columns:repeat(3, minmax(120px,1fr)); gap:12px; }
+        label { display:grid; gap:5px; font-weight:700; font-size:13px; }
+        input, select { width:100%; padding:9px; border:2px solid rgba(248,28,156,.22); border-radius:10px; font:inherit; color:var(--tinta); background:var(--rosa-bg); outline:none; }
+        input:focus, select:focus { border-color:var(--rosa); box-shadow:0 0 0 3px rgba(248,28,156,.10); }
+        .actions { margin-top:12px; display:flex; gap:8px; }
+        .actions button { border:1.5px solid rgba(248,28,156,.25); border-radius:999px; padding:9px 12px; cursor:pointer; background:white; color:var(--tinta); font-family:"Poppins",sans-serif; }
+        .primary, .danger { border:0; border-radius:999px; padding:9px 12px; cursor:pointer; color:white; }
+        .primary { background:linear-gradient(135deg,var(--rosa),var(--rosa-fuerte)); } .danger { background:#842931; }
+        .alert { border-left:5px solid var(--rosa-fuerte); border-radius:10px; padding:12px; margin:8px 0; background:var(--rosa-bg); }
+        .badge { display:inline-block; border-radius:999px; padding:3px 8px; font-size:12px; background:#e8eee3; color:#4f6551; }
+        .badge.low { background:#f8dfe1; color:#842931; }
+        .message { color:#842931; min-height:20px; }
+        @media (max-width:850px) { .shell { grid-template-columns:1fr; } aside { position:static; } form.grid { grid-template-columns:1fr; } table { display:block; overflow-x:auto; } }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <aside>
+        <h1>Dulcería García</h1>
+        <button class="active" data-panel="products">Productos</button>
+        <button data-panel="inventory">Inventario</button>
+        <button data-panel="entries">Entradas</button>
+        <button data-panel="users">Usuarios</button>
+        <button data-panel="alerts">Alertas</button>
+    </aside>
+    <main>
+        <div class="top">
+            <div><strong id="admin-name"></strong><br><small id="admin-role"></small></div>
+            <button id="logout">Cerrar sesión</button>
+        </div>
+
+        <section class="panel active" id="products">
+            <h2>Catálogo</h2>
+            <div class="card">
+                <form id="product-form" class="grid">
+                    <input type="hidden" id="product-id">
+                    <label>Código<input id="product-code" required></label>
+                    <label>Nombre<input id="product-name" required></label>
+                    <label>Categoría<select id="product-category" required></select></label>
+                    <label>Unidad<input id="product-unit" value="pieza"></label>
+                    <label>Precio compra<input id="purchase-price" type="number" min="0" step="0.01" required></label>
+                    <label>Precio venta<input id="sale-price" type="number" min="0" step="0.01" required></label>
+                    <label>Existencia<input id="product-stock" type="number" min="0" value="0" required></label>
+                    <label>Stock mínimo<input id="minimum-stock" type="number" min="0" value="0" required></label>
+                    <label>Imagen<input id="product-image" placeholder="img/..."></label>
+                    <div class="actions"><button class="primary" type="submit">Guardar producto</button><button id="clear-product" type="button">Limpiar</button></div>
+                </form>
+                <p class="message" id="product-message"></p>
+                <table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Venta</th><th>Stock</th><th>Estado</th><th></th></tr></thead><tbody id="product-table"></tbody></table>
+            </div>
+        </section>
+
+        <section class="panel" id="inventory">
+            <h2>Inventario</h2>
+            <div class="card">
+                <form id="adjustment-form" class="grid">
+                    <label>Producto<select id="adjust-product" required></select></label>
+                    <label>Existencia nueva<input id="adjust-stock" type="number" min="0" required></label>
+                    <label>Motivo<input id="adjust-reason" required></label>
+                    <div class="actions"><button class="primary" type="submit">Guardar ajuste</button></div>
+                </form>
+                <p class="message" id="inventory-message"></p>
+                <table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Existencia</th><th>Mínimo</th><th>Estado</th></tr></thead><tbody id="inventory-table"></tbody></table>
+            </div>
+        </section>
+
+        <section class="panel" id="entries">
+            <h2>Entrada de mercancía</h2>
+            <div class="card">
+                <form id="entry-form" class="grid">
+                    <label>Proveedor<input id="supplier-name"></label>
+                    <label>Fecha<input id="entry-date" type="date" required></label>
+                    <label>Producto<select id="entry-product" required></select></label>
+                    <label>Cantidad<input id="entry-quantity" type="number" min="1" required></label>
+                    <label>Costo unitario<input id="entry-cost" type="number" min="0" step="0.01" required></label>
+                    <div class="actions"><button class="primary" type="submit">Registrar entrada</button></div>
+                </form>
+                <p class="message" id="entry-message"></p>
+                <table><thead><tr><th>Fecha</th><th>Proveedor</th><th>Producto</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody id="entry-table"></tbody></table>
+            </div>
+        </section>
+
+        <section class="panel" id="users">
+            <h2>Usuarios</h2>
+            <div class="card">
+                <form id="user-form" class="grid">
+                    <label>Nombre<input id="user-name" required></label>
+                    <label>Usuario<input id="user-username" required></label>
+                    <label>Contraseña<input id="user-password" type="password" minlength="6" required></label>
+                    <label>Rol<select id="user-role"><option value="cashier">Cajero</option><option value="admin">Administrador</option></select></label>
+                    <div class="actions"><button class="primary" type="submit">Crear usuario</button></div>
+                </form>
+                <p class="message" id="user-message"></p>
+                <table><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th></th></tr></thead><tbody id="user-table"></tbody></table>
+            </div>
+        </section>
+
+        <section class="panel" id="alerts">
+            <h2>Alertas de stock mínimo</h2>
+            <div class="card" id="alerts-list"></div>
+        </section>
+    </main>
+</div>
+<script src="js/admin.js"></script>
+</body>
+</html>

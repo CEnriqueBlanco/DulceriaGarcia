@@ -1,8 +1,28 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 
 export default function EntriesTab({ inventory, entries, entryForm, setEntryForm, saveEntry }) {
   const [items, setItems] = useState([]);
   const [currentItem, setCurrentItem] = useState({ product_id: '', quantity: 1, unit_cost: '' });
+  const [filterSupplier, setFilterSupplier] = useState('');
+  const [filterFrom, setFilterFrom] = useState('');
+  const [filterTo, setFilterTo] = useState('');
+
+  const supplierOptions = useMemo(
+    () => [...new Set(entries.map(e => e.supplier_name).filter(Boolean))].sort(),
+    [entries]
+  );
+
+  const filteredEntries = useMemo(() => entries.filter(entry => {
+    const matchesSupplier = !filterSupplier || entry.supplier_name === filterSupplier;
+    const matchesFrom = !filterFrom || entry.entry_date >= filterFrom;
+    const matchesTo = !filterTo || entry.entry_date <= filterTo;
+    return matchesSupplier && matchesFrom && matchesTo;
+  }), [entries, filterSupplier, filterFrom, filterTo]);
+
+  const filteredTotal = useMemo(
+    () => filteredEntries.reduce((sum, entry) => sum + Number(entry.total), 0),
+    [filteredEntries]
+  );
 
   const addItem = event => {
     event.preventDefault();
@@ -189,6 +209,32 @@ export default function EntriesTab({ inventory, entries, entryForm, setEntryForm
 
         {/* Historial de entradas */}
         <h3>Historial de entradas registradas</h3>
+
+        {/* FILTROS POR PROVEEDOR Y FECHAS (S-02-T-08) */}
+        <div className="admin-filter-bar">
+          <div className="filter-select-wrap">
+            <span className="filter-icon">🚚</span>
+            <select value={filterSupplier} onChange={e => setFilterSupplier(e.target.value)}>
+              <option value="">Todos los proveedores</option>
+              {supplierOptions.map(name => <option value={name} key={name}>{name}</option>)}
+            </select>
+          </div>
+          <label className="filter-date">
+            Desde
+            <input type="date" value={filterFrom} onChange={e => setFilterFrom(e.target.value)} />
+          </label>
+          <label className="filter-date">
+            Hasta
+            <input type="date" value={filterTo} onChange={e => setFilterTo(e.target.value)} />
+          </label>
+          <button type="button" className="btn-cancel" onClick={() => { setFilterSupplier(''); setFilterFrom(''); setFilterTo(''); }}>
+            Limpiar filtros
+          </button>
+          <div className="filter-stats-badge">
+            {filteredEntries.length} entradas · ${filteredTotal.toFixed(2)}
+          </div>
+        </div>
+
         <div className="table-wrap">
           <table>
             <thead>
@@ -202,14 +248,14 @@ export default function EntriesTab({ inventory, entries, entryForm, setEntryForm
               </tr>
             </thead>
             <tbody>
-              {entries.length === 0 ? (
+              {filteredEntries.length === 0 ? (
                 <tr>
                   <td colSpan={6} style={{ textAlign: 'center', padding: '1.5rem' }}>
                     No hay entradas registradas.
                   </td>
                 </tr>
               ) : (
-                entries.map(entry => (
+                filteredEntries.map(entry => (
                   <tr key={entry.id}>
                     <td>#{entry.id}</td>
                     <td>{entry.entry_date}</td>

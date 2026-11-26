@@ -767,7 +767,11 @@ app.get('/api/reports/top-products', requireAuth, requireAdmin, (request, respon
 
 // ===== PROVEEDORES (HU-09) =====
 app.get('/api/suppliers', requireAuth, requireAdmin, (_request, response) => {
-    response.json(db.prepare('SELECT * FROM suppliers ORDER BY name').all());
+    response.json(db.prepare(`
+        SELECT s.*,
+               (SELECT COUNT(*) FROM supplier_products sp WHERE sp.supplier_id = s.id) AS product_count
+        FROM suppliers s ORDER BY s.name
+    `).all());
 });
 
 app.post('/api/suppliers', requireAuth, requireAdmin, (request, response) => {
@@ -808,6 +812,60 @@ app.patch('/api/suppliers/:id/status', requireAuth, requireAdmin, (request, resp
     }
     db.prepare('UPDATE suppliers SET active = ? WHERE id = ?').run(supplier.active ? 0 : 1, supplier.id);
     response.json(db.prepare('SELECT * FROM suppliers WHERE id = ?').get(supplier.id));
+});
+
+// Relación proveedor-producto (S-02-T-07)
+app.put('/api/suppliers/:id/products', requireAuth, requireAdmin, (request, response) => {
+    const supplier = db.prepare('SELECT * FROM suppliers WHERE id = ?').get(Number(request.params.id));
+    if (!supplier) {
+        response.status(404).json({ error: 'Proveedor no encontrado.' });
+        return;
+    }
+    const productIds = Array.isArray(request.body?.product_ids)
+        ? [...new Set(request.body.product_ids.map(Number).filter(Number.isInteger))]
+        : null;
+    if (!productIds) {
+        response.status(400).json({ error: 'Debe enviar la lista de productos que surte el proveedor.' });
+        return;
+    }
+    const transaction = db.transaction(() => {
+        const placeholders = productIds.map(() => '?').join(',') || 'NULL';
+        db.prepare(`DELETE FROM supplier_products WHERE supplier_id = ? AND product_id NOT IN (${placeholders})`)
+            .run(supplier.id, ...productIds);
+        const insert = db.prepare('INSERT OR IGNORE INTO supplier_products (supplier_id, product_id) VALUES (?, ?)');
+        for (const productId of productIds) {
+            const exists = db.prepare('SELECT id FROM products WHERE id = ?').get(productId);
+            if (exists) insert.run(supplier.id, productId);
+        }
+    });
+    transaction();
+    response.json({ supplier_id: supplier.id, product_ids: productIds });
+});
+
+app.get('/api/suppliers/:id/products', requireAuth, requireAdmin, (request, response) => {
+    const supplier = db.prepare('SELECT * FROM suppliers WHERE id = ?').get(Number(request.params.id));
+    if (!supplier) {
+        response.status(404).json({ error: 'Proveedor no encontrado.' });
+        return;
+    }
+    response.json(db.prepare(`
+        SELECT p.id, p.code, p.name, p.sale_price
+        FROM supplier_products sp JOIN products p ON p.id = sp.product_id
+        WHERE sp.supplier_id = ? ORDER BY p.name
+    `).all(supplier.id));
+});
+
+app.get('/api/products/:id/suppliers', requireAuth, requireAdmin, (request, response) => {
+    const product = db.prepare('SELECT id FROM products WHERE id = ?').get(Number(request.params.id));
+    if (!product) {
+        response.status(404).json({ error: 'Producto no encontrado.' });
+        return;
+    }
+    response.json(db.prepare(`
+        SELECT s.id, s.name, s.phone, s.contact_name
+        FROM supplier_products sp JOIN suppliers s ON s.id = sp.supplier_id
+        WHERE sp.product_id = ? ORDER BY s.name
+    `).all(product.id));
 });
 
 // ===== RESPALDO DE BASE DE DATOS (HU-10) =====

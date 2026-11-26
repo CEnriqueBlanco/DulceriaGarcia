@@ -54,7 +54,7 @@ export default function Admin() {
   const [suppliers, setSuppliers] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [message, setMessage] = useState('');
-  const [supplierForm, setSupplierForm] = useState({ id: '', name: '', contact_name: '', phone: '', email: '', notes: '' });
+  const [supplierForm, setSupplierForm] = useState({ id: '', name: '', contact_name: '', phone: '', email: '', notes: '', product_ids: [] });
   const [productForm, setProductForm] = useState(createEmptyProductForm);
   const [entryForm, setEntryForm] = useState({ supplier_name: '', entry_date: new Date().toISOString().slice(0, 10) });
   const [adjustment, setAdjustment] = useState({ product_id: '', quantity: 0, reason: '' });
@@ -204,34 +204,50 @@ export default function Admin() {
 
   const clearUserForm = () => setUserForm(createEmptyUserForm());
 
-  const emptySupplierForm = { id: '', name: '', contact_name: '', phone: '', email: '', notes: '' };
+  const emptySupplierForm = { id: '', name: '', contact_name: '', phone: '', email: '', notes: '', product_ids: [] };
 
   const saveSupplier = async event => {
     event.preventDefault();
     setMessage('');
     try {
+      let savedId = supplierForm.id;
       if (supplierForm.id) {
         await api(`/api/suppliers/${supplierForm.id}`, { method: 'PUT', body: JSON.stringify(supplierForm) });
         setMessage('Proveedor actualizado correctamente.');
       } else {
-        await api('/api/suppliers', { method: 'POST', body: JSON.stringify(supplierForm) });
+        const created = await api('/api/suppliers', { method: 'POST', body: JSON.stringify(supplierForm) });
+        savedId = created.id;
         setMessage('Proveedor registrado correctamente.');
       }
-      setSupplierForm(emptySupplierForm);
+      if (Array.isArray(supplierForm.product_ids)) {
+        await api(`/api/suppliers/${savedId}/products`, {
+          method: 'PUT',
+          body: JSON.stringify({ product_ids: supplierForm.product_ids })
+        });
+      }
+      setSupplierForm({ ...emptySupplierForm });
       await load();
     } catch (error) {
       setMessage(error.message);
     }
   };
 
-  const editSupplier = target => setSupplierForm({
-    id: target.id,
-    name: target.name,
-    contact_name: target.contact_name || '',
-    phone: target.phone || '',
-    email: target.email || '',
-    notes: target.notes || ''
-  });
+  const editSupplier = async target => {
+    let productIds = [];
+    try {
+      const products = await api(`/api/suppliers/${target.id}/products`);
+      productIds = products.map(p => p.id);
+    } catch {}
+    setSupplierForm({
+      id: target.id,
+      name: target.name,
+      contact_name: target.contact_name || '',
+      phone: target.phone || '',
+      email: target.email || '',
+      notes: target.notes || '',
+      product_ids: productIds
+    });
+  };
 
   const clearSupplierForm = () => setSupplierForm(emptySupplierForm);
 
@@ -344,6 +360,7 @@ export default function Admin() {
           />}
           {tab === 'suppliers' && <SuppliersTab
             suppliers={suppliers}
+            products={products}
             supplierForm={supplierForm}
             setSupplierForm={setSupplierForm}
             saveSupplier={saveSupplier}

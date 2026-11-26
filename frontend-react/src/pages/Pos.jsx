@@ -463,7 +463,7 @@ export default function Pos() {
   if (sale) {
     return (
       <SiteLayout isAdmin>
-        <div className="pos-page">
+        <div className="pos-page pos-sale-page">
           <TicketView sale={sale} cashier={user.name} onNewSale={() => setSale(null)} />
         </div>
       </SiteLayout>

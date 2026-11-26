@@ -39,8 +39,42 @@ export default function ReportsTab({ api }) {
   const totals = sales?.totals ?? { orders_count: 0, revenue: 0, cost: 0, profit: 0 };
   const margin = totals.revenue > 0 ? (totals.profit / totals.revenue) * 100 : 0;
 
+  const periodLabel = PERIODS.find(([value]) => value === period)?.[1] ?? period;
+
+  const exportCsv = () => {
+    const generated = new Date().toLocaleString('es-MX');
+    const lines = [
+      'Reporte de ventas y ganancias - Dulcería García',
+      `Periodo: ${periodLabel}`,`Fecha de generación: ${generated}`,
+      '',
+      'Indicadores',
+      `Ventas completadas,${totals.orders_count}`,
+      `Ingresos,$${Number(totals.revenue).toFixed(2)}`,
+      `Costo de mercancía,$${Number(totals.cost).toFixed(2)}`,
+      `Ganancia,$${Number(totals.profit).toFixed(2)}`,
+      '',
+      'Cobros por método de pago',
+      'Método,Ventas,Total',
+      ...((sales?.byMethod ?? []).map(m => `${m.method},${m.sales_count},$${Number(m.total).toFixed(2)}`)),
+      '',
+      'Productos más vendidos',
+      '#,Producto,Código,Unidades vendidas,Ingresos,Ganancia',
+      ...topProducts.map((p, i) => `${i + 1},${p.name},${p.code},${p.units_sold},$${Number(p.revenue).toFixed(2)},$${Number(p.profit).toFixed(2)}`),
+      '',
+      'Ventas del periodo',
+      'Folio,Fecha,Artículos,Unidades,Total,Efectivo,Cambio',
+      ...((sales?.sales ?? []).map(s => [s.id, s.created_at, s.items_count, s.units_sold, s.total, s.payment ?? '', s.change_due ?? ''].join(',')))
+    ];
+    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `reporte-ventas-${period}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+
   return (
-    <section>
+    <section className="reports-print-area">
       <div className="admin-page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '10px' }}>
         <div>
           <h2 style={{ margin: 0 }}>Reportes de Ventas y Ganancias</h2>
@@ -48,12 +82,26 @@ export default function ReportsTab({ api }) {
             Consulta el desempeño del negocio por día, semana o mes.
           </p>
         </div>
-        <div className="filter-select-wrap" style={{ minWidth: '190px' }}>
-          <span className="filter-icon">📅</span>
-          <select value={period} onChange={e => setPeriod(e.target.value)}>
-            {PERIODS.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-          </select>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button type="button" className="pos-bar-btn" onClick={() => window.print()}>
+            🖨️ Imprimir reporte
+          </button>
+          <button type="button" className="pos-bar-btn" onClick={exportCsv}>
+            ⬇️ Exportar CSV
+          </button>
+          <div className="filter-select-wrap" style={{ minWidth: '190px' }}>
+            <span className="filter-icon">📅</span>
+            <select value={period} onChange={e => setPeriod(e.target.value)}>
+              {PERIODS.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+            </select>
+          </div>
         </div>
+      </div>
+
+      {/* CABECERA DE IMPRESIÓN (visible solo al imprimir) */}
+      <div className="report-print-header">
+        <strong>DULCERÍA GARCÍA — Reporte de ventas y ganancias</strong>
+        <small>Periodo: {periodLabel} · Generado: {new Date().toLocaleString('es-MX')}</small>
       </div>
 
       {error && <p className="admin-message">{error}</p>}
